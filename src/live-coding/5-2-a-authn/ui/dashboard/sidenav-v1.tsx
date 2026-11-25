@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import NavLinks from '@/ui/dashboard/nav-links';
-import AcmeLogo from '@/ui/acme-logo';
+import Logo from '@/ui/logo';
 import { ArrowRightStartOnRectangleIcon, UserCircleIcon } from '@heroicons/react/24/outline';
 import { auth, signOut } from '@/auth';
 import { can } from '@/lib/authorization';
@@ -20,7 +20,7 @@ export default async function SideNav() {
         href="/"
       >
         <div className={styles.logo}>
-          <AcmeLogo />
+          <Logo />
         </div>
       </Link>
       <div className={styles.nav}>

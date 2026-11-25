@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import NavLinks from '@/ui/dashboard/nav-links';
-import AcmeLogo from '@/ui/acme-logo';
+import Logo from '@/ui/logo';
 import styles from './sidenav.module.css';
 
 export default async function SideNav() {
@@ -11,7 +11,7 @@ export default async function SideNav() {
         href="/"
       >
         <div className={styles.logo}>
-          <AcmeLogo />
+          <Logo />
         </div>
       </Link>
       <div className={styles.nav}>
