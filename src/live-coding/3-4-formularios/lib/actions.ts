@@ -6,7 +6,7 @@ import * as model from '@/model/data';
 import {
   type MovieFormErrors,
   validateMovie,
-} from '../app/model/validation';
+} from '@/model/validation';
 
 type CreateMovieState = {
   success: boolean;
