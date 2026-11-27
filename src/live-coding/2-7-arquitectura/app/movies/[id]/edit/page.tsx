@@ -1,4 +1,4 @@
-import EditMovieView from '@/live-coding/2-4-e-arquitectura/ui/movies/edit-view';
+import EditMovieView from '@/ui/movies/edit-view';
 import { getMovie } from '@/model/data';
 
 export default async function Page(props: { params: Promise<{ id: string }> }) {

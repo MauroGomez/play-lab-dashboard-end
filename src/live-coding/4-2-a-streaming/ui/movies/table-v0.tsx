@@ -1,5 +1,5 @@
 import { formatCurrency } from '@/lib/utils';
-import {  UpdateMovie } from '@/ui/movies/buttons';
+import { UpdateMovie } from '@/ui/movies/buttons';
 import DeleteMovie from '@/ui/movies/delete-button';
 import MovieStatus from '@/ui/movies/status';
 import styles from './table.module.css';

@@ -2,6 +2,7 @@
   width: 100%;
 }
 
+/* Eliminar de acá si voy a usar el componente Header en todos lados*/
 .header {
   display: flex;
   width: 100%;
@@ -9,6 +10,7 @@
   justify-content: space-between;
 }
 
+/* Eliminar de acá si voy a usar el componente Header en todos lados*/
 .title {
   font-size: 1.5rem;
   line-height: 2rem;

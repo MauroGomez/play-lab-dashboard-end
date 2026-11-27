@@ -1,9 +1,8 @@
 import { getMovie } from '@/model/data';
-import Breadcrumbs from '@/ui/breadcrumbs';
-import Form from '@/ui/movies/edit-form';
 import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { can } from '@/lib/authorization';
+import EditMovieView from '@/ui/movies/edit-view';
 
 export const metadata: Metadata = {
   title: 'Edit Movie',
@@ -20,18 +19,6 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
   }
 
   return (
-    <main>
-      <Breadcrumbs
-        breadcrumbs={[
-          { label: 'Movies', href: '/dashboard/movies' },
-          {
-            label: 'Edit Movie',
-            href: `/dashboard/movies/${params.id}/edit`,
-            active: true,
-          },
-        ]}
-      />
-      <Form movie={movie} />
-    </main>
+    <EditMovieView movie={movie} />
   );
 }

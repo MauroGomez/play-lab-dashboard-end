@@ -1,5 +1,7 @@
-export default function Header({ title }: { title: string }) {  
+export default function Header({ title }: { title: string }) {
     return (
-        <h1>{title}</h1>
+        <div>
+            <h1>{title}</h1>
+        </div>
     );
 }

@@ -1,5 +1,5 @@
-import { lusitana } from "@/ui/fonts";
 import { CreateMovie } from "@/ui/movies/buttons";
+import Header from "../header";
 import MoviesTable from "@/ui/movies/table";
 import Search from "@/ui/search";
 import styles from "./view.module.css";
@@ -12,9 +12,7 @@ export default async function MoviesView({ query, currentPage, totalPages }: { q
     const canCreate = await can('movies:create');
     return (
         <div className={styles.container}>
-            <div className={styles.header}>
-                <h1 className={`${lusitana.className} ${styles.title}`}>Movies</h1>
-            </div>
+            <Header title="Movies" />
             <div className={styles.toolbar}>
                 <Search placeholder="Search movies..." />
                 {canCreate && <CreateMovie />}
