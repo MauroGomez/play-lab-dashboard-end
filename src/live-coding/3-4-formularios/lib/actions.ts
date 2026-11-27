@@ -5,38 +5,36 @@ import { redirect } from 'next/navigation';
 import * as model from '@/model/data';
 import {
   type MovieFormErrors,
-  validateMovie,
+  MovieInputSchema,
 } from '@/model/validation';
 
 type CreateMovieState = {
-  success: boolean;
   errors: MovieFormErrors;
-  message: string | null;
+  message: string;
 };
 
 export async function createMovie(
   movieData: unknown,
 ): Promise<CreateMovieState> {
-  const validationResult = validateMovie(movieData);
+  const result = MovieInputSchema.safeParse(movieData);
 
-  if (!validationResult.success) {
+  if (!result.success) {
     return {
-      success: false,
-      errors: validationResult.fieldErrors,
-      message: validationResult.message,
+      errors: result.error.flatten().fieldErrors,
+      message: 'Please fix the field errors.',
     };
   }
 
   try {
-    await model.createMovie(validationResult.data);
+    await model.createMovie(result.data);
   } catch (error) {
     return {
-      success: false,
       errors: {},
       message: 'Failed to create movie.',
     };
   }
 
+  // redirect lanza una excepción de control de flujo: debe quedar fuera del try/catch.
   revalidatePath('/dashboard/movies');
   redirect('/dashboard/movies');
 }

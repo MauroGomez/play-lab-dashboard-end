@@ -1,7 +1,5 @@
 'use client';
-
-import { createMovie } from '@/lib/actions';
-import { type MovieFormErrors, validateMovie } from '@/model/validation';
+import { type MovieFormErrors, MovieInputSchema } from '@/model/validation';
 import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
@@ -11,11 +9,13 @@ import {
   UserIcon,
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
 import styles from './create-form.module.css';
 
 export default function CreateMovieForm() {
+  const router = useRouter();
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<MovieFormErrors>({});
@@ -34,29 +34,42 @@ export default function CreateMovieForm() {
       rental_price: Math.round(Number(formData.get('rental_price')) * 100),
       status: formData.get('status')  // Returns null when no option is selected
     };
-    const validationResult = validateMovie(movieData);
-
-    if (!validationResult.success) {
-      setFieldErrors(validationResult.fieldErrors);
-      setErrorMessage(validationResult.message);
-      return;
-    }
-
     setFieldErrors({});
     setErrorMessage(null);
 
-    const result = await createMovie(movieData);
+    const result = MovieInputSchema.safeParse(movieData);
 
     if (!result.success) {
-      setFieldErrors(result.errors ?? {});
-      setErrorMessage(result.message ?? 'Failed to save movie.');
+      setFieldErrors(result.error.flatten().fieldErrors);
+      setErrorMessage('Please fix the field errors.');
       return;
     }
 
+    try {
+      const response = await fetch('/api/movies', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(result.data),
+      });
+
+      if (!response.ok) {
+        const errorResponse = await response.json();
+        setFieldErrors(errorResponse.errors ?? {});
+        setErrorMessage(errorResponse.message ?? 'Failed to save movie.');
+        return;
+      }
+
+      router.push('/dashboard/movies');
+      router.refresh();
+    } catch (error) {
+      setErrorMessage('Could not complete the request. Please try again.');
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.container}>
         <div className={styles.field}>
           <label htmlFor="title" className={styles.label}>

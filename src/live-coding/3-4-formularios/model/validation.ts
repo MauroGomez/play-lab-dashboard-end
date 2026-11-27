@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import type { MovieInput } from '@/model/definitions';
 
-const MovieFormSchema = z.object({
+export const MovieSchema = z.object({
+  id: z.string(),
   title: z.string().nonempty({ message: 'Please enter a title.' }),
   director: z.string().nonempty({ message: 'Please enter a director.' }),
   genre: z.string().nonempty({ message: 'Please enter a genre.' }),
@@ -27,33 +27,7 @@ const MovieFormSchema = z.object({
   }),
 });
 
+export const MovieInputSchema = MovieSchema.omit({ id: true });
+
 export type MovieFormErrors =
-  z.inferFlattenedErrors<typeof MovieFormSchema>['fieldErrors'];
-
-type ValidateMovieResult =
-  | {
-      success: true;
-      data: MovieInput;
-    }
-  | {
-      success: false;
-      fieldErrors: MovieFormErrors;
-      message: string;
-    };
-
-export function validateMovie(input: unknown): ValidateMovieResult {
-  const result = MovieFormSchema.safeParse(input);
-
-  if (!result.success) {
-    return {
-      success: false,
-      fieldErrors: result.error.flatten().fieldErrors,
-      message: 'Please fix the field errors.',
-    };
-  }
-
-  return {
-    success: true,
-    data: result.data,
-  };
-}
+  z.inferFlattenedErrors<typeof MovieInputSchema>['fieldErrors'];

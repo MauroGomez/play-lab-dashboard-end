@@ -74,7 +74,7 @@
   margin-top: 24px;
 }
 
-.cancelLink {
+.cancelButton {
   display: flex;
   align-items: center;
   height: 40px;
@@ -89,7 +89,7 @@
   transition: background-color 150ms ease;
 }
 
-.cancelLink:hover {
+.cancelButton:hover {
   background: #e5e7eb;
 }
 

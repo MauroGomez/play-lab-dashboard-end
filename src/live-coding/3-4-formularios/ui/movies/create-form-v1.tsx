@@ -40,11 +40,10 @@ export default function CreateMovieForm() {
 
     router.push('/dashboard/movies');
     router.refresh();
-
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.container}>
         <div className={styles.field}>
           <label htmlFor="title" className={styles.label}>

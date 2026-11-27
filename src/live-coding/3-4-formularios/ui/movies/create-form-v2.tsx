@@ -1,5 +1,5 @@
 'use client';
-import { validateMovie, MovieFormErrors } from '@/model/validation'
+import { type MovieFormErrors } from '@/model/validation';
 import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
@@ -34,14 +34,6 @@ export default function CreateMovieForm() {
       rental_price: Math.round(Number(formData.get('rental_price')) * 100),
       status: formData.get('status')  // Returns null when no option is selected
     };
-    const validationResult = validateMovie(movieData);
-
-    if (!validationResult.success) {
-      setFieldErrors(validationResult.fieldErrors);
-      setErrorMessage(validationResult.message);
-      return;
-    }
-
     setFieldErrors({});
     setErrorMessage(null);
 
@@ -54,17 +46,18 @@ export default function CreateMovieForm() {
     });
 
     if (!response.ok) {
-      setErrorMessage('Failed to save movie.');
+      const errorResponse = await response.json();
+      setFieldErrors(errorResponse.errors ?? {});
+      setErrorMessage(errorResponse.message ?? 'Failed to save movie.');
       return;
     }
 
     router.push('/dashboard/movies');
     router.refresh();
-
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.container}>
         <div className={styles.field}>
           <label htmlFor="title" className={styles.label}>

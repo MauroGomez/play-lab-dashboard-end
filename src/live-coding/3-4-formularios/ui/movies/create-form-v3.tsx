@@ -1,5 +1,5 @@
 'use client';
-import { validateMovie, MovieFormErrors } from '@/model/validation'
+import { type MovieFormErrors, MovieInputSchema } from '@/model/validation';
 import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
@@ -34,28 +34,27 @@ export default function CreateMovieForm() {
       rental_price: Math.round(Number(formData.get('rental_price')) * 100),
       status: formData.get('status')  // Returns null when no option is selected
     };
-    const validationResult = validateMovie(movieData);
-
-    if (!validationResult.success) {
-      setFieldErrors(validationResult.fieldErrors);
-      setErrorMessage(validationResult.message);
-      return;
-    }
-
     setFieldErrors({});
     setErrorMessage(null);
+
+    const result = MovieInputSchema.safeParse(movieData);
+
+    if (!result.success) {
+      setFieldErrors(result.error.flatten().fieldErrors);
+      setErrorMessage('Please fix the field errors.');
+      return;
+    }
 
     const response = await fetch('/api/movies', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(movieData),
+      body: JSON.stringify(result.data),
     });
 
     if (!response.ok) {
-      const errorResponse = (await response.json());
-
+      const errorResponse = await response.json();
       setFieldErrors(errorResponse.errors ?? {});
       setErrorMessage(errorResponse.message ?? 'Failed to save movie.');
       return;
@@ -63,11 +62,10 @@ export default function CreateMovieForm() {
 
     router.push('/dashboard/movies');
     router.refresh();
-
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.container}>
         <div className={styles.field}>
           <label htmlFor="title" className={styles.label}>
