@@ -1,6 +1,8 @@
 import { z } from 'zod';
+import type { MovieInput } from './definitions';
 
-const MovieFormSchema = z.object({
+export const MovieSchema = z.object({
+  id: z.string(),
   title: z.string().nonempty({ message: 'Please enter a title.' }),
   director: z.string().nonempty({ message: 'Please enter a director.' }),
   genre: z.string().nonempty({ message: 'Please enter a genre.' }),
@@ -26,31 +28,28 @@ const MovieFormSchema = z.object({
   }),
 });
 
-type MovieFormInput = z.input<typeof MovieFormSchema>;
-type MovieFormData = z.output<typeof MovieFormSchema>;
-export type MovieFormErrors = Partial<Record<keyof MovieFormInput, string[]>>;
+export const MovieInputSchema = MovieSchema.omit({ id: true });
+
+export type MovieFormErrors =
+  z.inferFlattenedErrors<typeof MovieInputSchema>['fieldErrors'];
 
 type ValidateMovieResult =
-  | {
+    {
       success: true;
-      data: MovieFormData;
-      fieldErrors: MovieFormErrors;
-      message: null;
+      data: MovieInput;
     }
   | {
       success: false;
-      data: null;
       fieldErrors: MovieFormErrors;
       message: string;
     };
 
 export function validateMovie(input: unknown): ValidateMovieResult {
-  const result = MovieFormSchema.safeParse(input);
+  const result = MovieInputSchema.safeParse(input);
 
   if (!result.success) {
     return {
       success: false,
-      data: null,
       fieldErrors: result.error.flatten().fieldErrors,
       message: 'Please fix the field errors.',
     };
@@ -59,7 +58,5 @@ export function validateMovie(input: unknown): ValidateMovieResult {
   return {
     success: true,
     data: result.data,
-    fieldErrors: {},
-    message: null,
   };
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { deleteMovie, getMovie, updateMovie, type MovieInput } from '@/model/data';
+import { deleteMovie, getMovie, updateMovie } from '@/model/data';
+import type { MovieInput } from '@/model/definitions';
 import { can } from '@/lib/authorization';
 
 type RouteContext = {

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { createMovie, getMovies, type MovieInput } from '@/model/data';
+import { createMovie, getMovies } from '@/model/data';
+import type { MovieInput } from '@/model/definitions';
 
 export async function GET() {
   try {
@@ -15,6 +16,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  // Asumimos el formato esperado; incorporaremos validación más adelante.
   let body: MovieInput;
 
   try {

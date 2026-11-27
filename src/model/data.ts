@@ -7,6 +7,7 @@ import {
   TransactionsTable,
   LatestTransactionRaw,
   Movie,
+  MovieInput,
   MovieField,
   Revenue,
 } from './definitions';
@@ -354,18 +355,6 @@ export async function getMovie(id: string) {
     throw new Error('Failed to fetch movie.');
   }
 }
-
-export type MovieInput = {
-  title: string;
-  director: string;
-  genre: string;
-  release_year: number;
-  rating: string;
-  duration_minutes: number;
-  purchase_price: number;
-  rental_price: number;
-  status: 'available' | 'draft' | 'archived';
-};
 
 export async function createMovie(movie: MovieInput) {
   const movies = await sql<Movie[]>`

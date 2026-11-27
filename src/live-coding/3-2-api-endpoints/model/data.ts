@@ -1,21 +1,5 @@
 import { sql } from '@/lib/db';
-
-
-export type MovieInput = {
-  title: string;
-  director: string;
-  genre: string;
-  release_year: number;
-  rating: string;
-  duration_minutes: number;
-  purchase_price: number;
-  rental_price: number;
-  status: 'available' | 'draft' | 'archived';
-};
-
-export type Movie = MovieInput & {
-  id: string;
-};
+import { Movie, MovieInput } from '@/model/definitions';
 
 export async function getMovies() {
   const movies = await sql<Movie[]>`

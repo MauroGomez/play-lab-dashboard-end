@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { MovieInput } from '@/model/definitions';
 
 const MovieFormSchema = z.object({
   title: z.string().nonempty({ message: 'Please enter a title.' }),
@@ -26,20 +27,16 @@ const MovieFormSchema = z.object({
   }),
 });
 
-type MovieFormInput = z.input<typeof MovieFormSchema>;
-type MovieFormData = z.output<typeof MovieFormSchema>;
-export type MovieFormErrors = Partial<Record<keyof MovieFormInput, string[]>>;
+export type MovieFormErrors =
+  z.inferFlattenedErrors<typeof MovieFormSchema>['fieldErrors'];
 
 type ValidateMovieResult =
   | {
       success: true;
-      data: MovieFormData;
-      fieldErrors: MovieFormErrors;
-      message: null;
+      data: MovieInput;
     }
   | {
       success: false;
-      data: null;
       fieldErrors: MovieFormErrors;
       message: string;
     };
@@ -50,7 +47,6 @@ export function validateMovie(input: unknown): ValidateMovieResult {
   if (!result.success) {
     return {
       success: false,
-      data: null,
       fieldErrors: result.error.flatten().fieldErrors,
       message: 'Please fix the field errors.',
     };
@@ -59,7 +55,5 @@ export function validateMovie(input: unknown): ValidateMovieResult {
   return {
     success: true,
     data: result.data,
-    fieldErrors: {},
-    message: null,
   };
 }

@@ -3,6 +3,9 @@
 // For simplicity of teaching, we're manually defining these types.
 // However, these types are generated automatically if you're using an ORM such as Prisma.
 
+import z from "zod";
+import { MovieInputSchema, MovieSchema } from "./validation";
+
 export type Role = 'admin' | 'editor' | 'viewer';
 
 export type StaffUser = {
@@ -99,20 +102,9 @@ export type TransactionForm = {
 
 export type MovieStatus = 'available' | 'draft' | 'archived';
 
-export type Movie = {
-  id: string;
-  title: string;
-  director: string;
-  genre: string;
-  release_year: number;
-  rating: string;
-  duration_minutes: number;
-  purchase_price: number;
-  rental_price: number;
-  status: MovieStatus;
-};
+export type Movie = z.infer<typeof MovieSchema>;
 
-export type MovieForm = Movie;
+export type MovieInput = z.infer<typeof MovieInputSchema>;
 
 export type MovieField = {
   id: string;
