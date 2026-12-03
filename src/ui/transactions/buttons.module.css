@@ -1,0 +1,73 @@
+.createButton {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  border-radius: 0.5rem;
+  background-color: #2f6feb;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: #ffffff;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.createButton:hover {
+  background-color: #0070f3;
+}
+
+.createButton:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: #2F6FEB;
+}
+
+.createLabel {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .createLabel {
+    display: block;
+  }
+}
+
+.createIcon {
+  height: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .createIcon {
+    margin-left: 1rem;
+  }
+}
+
+.actionButton {
+  border-radius: 0.375rem;
+  border-width: 1px;
+  padding: 0.5rem;
+}
+
+.actionButton:hover {
+  background-color: #f3f4f6;
+}
+
+.actionIcon {
+  width: 1.25rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

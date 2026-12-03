@@ -1,3 +1,4 @@
+import styles from './cards.module.css';
 import {
   BanknotesIcon,
   ClockIcon,
@@ -48,14 +49,13 @@ export function Card({
   const Icon = iconMap[type];
 
   return (
-    <div className="rounded-xl bg-gray-50 p-2 shadow-sm">
-      <div className="flex p-4">
-        {Icon ? <Icon className="h-5 w-5 text-gray-700" /> : null}
-        <h3 className="ml-2 text-sm font-medium">{title}</h3>
+    <div className={styles.card}>
+      <div className={styles.header}>
+        {Icon ? <Icon className={styles.icon} /> : null}
+        <h3 className={styles.title}>{title}</h3>
       </div>
       <p
-        className={`${lusitana.className}
-          truncate rounded-xl bg-white px-4 py-8 text-center text-2xl`}
+        className={`${lusitana.className} ${styles.value}`}
       >
         {value}
       </p>

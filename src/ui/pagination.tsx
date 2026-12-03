@@ -1,5 +1,6 @@
 'use client';
 
+import styles from './pagination.module.css';
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import clsx from 'clsx';
 import Link from 'next/link';
@@ -20,14 +21,14 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
   const allPages = generatePagination(currentPage, totalPages);
 
   return (
-    <div className="inline-flex">
+    <div className={styles.pagination}>
       <PaginationArrow
         direction="left"
         href={createPageURL(currentPage - 1)}
         isDisabled={currentPage <= 1}
       />
 
-      <div className="flex -space-x-px">
+      <div className={styles.pages}>
         {allPages.map((page, index) => {
           let position: 'first' | 'last' | 'single' | 'middle' | undefined;
 
@@ -69,13 +70,13 @@ function PaginationNumber({
   isActive: boolean;
 }) {
   const className = clsx(
-    'flex h-10 w-10 items-center justify-center text-sm border',
+    styles.page,
     {
-      'rounded-l-md': position === 'first' || position === 'single',
-      'rounded-r-md': position === 'last' || position === 'single',
-      'z-10 bg-blue-600 border-blue-600 text-white': isActive,
-      'hover:bg-gray-100': !isActive && position !== 'middle',
-      'text-gray-300': position === 'middle',
+      [styles.firstPage]: position === 'first' || position === 'single',
+      [styles.lastPage]: position === 'last' || position === 'single',
+      [styles.active]: isActive,
+      [styles.interactive]: !isActive && position !== 'middle',
+      [styles.ellipsis]: position === 'middle',
     },
   );
 
@@ -98,20 +99,20 @@ function PaginationArrow({
   isDisabled?: boolean;
 }) {
   const className = clsx(
-    'flex h-10 w-10 items-center justify-center rounded-md border',
+    styles.arrow,
     {
-      'pointer-events-none text-gray-300': isDisabled,
-      'hover:bg-gray-100': !isDisabled,
-      'mr-2 md:mr-4': direction === 'left',
-      'ml-2 md:ml-4': direction === 'right',
+      [styles.disabled]: isDisabled,
+      [styles.interactive]: !isDisabled,
+      [styles.previous]: direction === 'left',
+      [styles.next]: direction === 'right',
     },
   );
 
   const icon =
     direction === 'left' ? (
-      <ArrowLeftIcon className="w-4" />
+      <ArrowLeftIcon className={styles.icon} />
     ) : (
-      <ArrowRightIcon className="w-4" />
+      <ArrowRightIcon className={styles.icon} />
     );
 
   return isDisabled ? (

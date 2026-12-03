@@ -1,3 +1,4 @@
+import styles from './page.module.css';
 import Pagination from '@/ui/pagination';
 import Search from '@/ui/search';
 import Table from '@/ui/transactions/table';
@@ -30,18 +31,18 @@ export default async function Page(props: {
   const canCreate = await can('transactions:create');
 
   return (
-    <div className="w-full">
-      <div className="flex w-full items-center justify-between">
-        <h1 className={`${lusitana.className} text-2xl`}>Purchases &amp; Rentals</h1>
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h1 className={`${lusitana.className} ${styles.title}`}>Purchases &amp; Rentals</h1>
       </div>
-      <div className="mt-4 flex items-center justify-between gap-2 md:mt-8">
+      <div className={styles.toolbar}>
         <Search placeholder="Search purchases and rentals..." />
         {canCreate && <CreateTransaction />}
       </div>
       <Suspense key={query + currentPage} fallback={<TransactionsTableSkeleton />}>
         <Table query={query} currentPage={currentPage} />
       </Suspense>
-      <div className="mt-5 flex w-full justify-center">
+      <div className={styles.pagination}>
         <Pagination totalPages={totalPages} />
       </div>
     </div>

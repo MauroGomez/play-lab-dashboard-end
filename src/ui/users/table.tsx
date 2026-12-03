@@ -1,3 +1,4 @@
+import styles from './table.module.css';
 import Image from 'next/image';
 import { lusitana } from '@/ui/fonts';
 import Search from '@/ui/search';
@@ -9,28 +10,28 @@ export default async function UsersTable({
   users: FormattedUsersTable[];
 }) {
   return (
-    <div className="w-full">
-      <h1 className={`${lusitana.className} mb-8 text-xl md:text-2xl`}>
+    <div className={styles.page}>
+      <h1 className={`${lusitana.className} ${styles.title}`}>
         Users
       </h1>
       <Search placeholder="Search users..." />
-      <div className="mt-6 flow-root">
-        <div className="overflow-x-auto">
-          <div className="inline-block min-w-full align-middle">
-            <div className="overflow-hidden rounded-md bg-gray-50 p-2 md:pt-0">
-              <div className="md:hidden">
+      <div className={styles.root}>
+        <div className={styles.scrollContainer}>
+          <div className={styles.container}>
+            <div className={styles.surface}>
+              <div className={styles.mobileList}>
                 {users?.map((user) => (
                   <div
                     key={user.id}
-                    className="mb-2 w-full rounded-md bg-white p-4"
+                    className={styles.mobileCard}
                   >
-                    <div className="flex items-center justify-between border-b pb-4">
+                    <div className={styles.mobileHeader}>
                       <div>
-                        <div className="mb-2 flex items-center">
-                          <div className="flex items-center gap-3">
+                        <div className={styles.mobileIdentity}>
+                          <div className={styles.userInfo}>
                             <Image
                               src={user.image_url}
-                              className="rounded-full"
+                              className={styles.avatar}
                               alt={`${user.name}'s profile picture`}
                               width={28}
                               height={28}
@@ -38,56 +39,56 @@ export default async function UsersTable({
                             <p>{user.name}</p>
                           </div>
                         </div>
-                        <p className="text-sm text-gray-500">
+                        <p className={styles.mobileEmail}>
                           {user.email}
                         </p>
                       </div>
                     </div>
-                    <div className="flex w-full items-center justify-between border-b py-5">
-                      <div className="flex w-1/2 flex-col">
-                        <p className="text-xs">Pending</p>
-                        <p className="font-medium">{user.total_pending}</p>
+                    <div className={styles.mobileDetails}>
+                      <div className={styles.mobileMetadata}>
+                        <p className={styles.metadataLabel}>Pending</p>
+                        <p className={styles.metadataValue}>{user.total_pending}</p>
                       </div>
-                      <div className="flex w-1/2 flex-col">
-                        <p className="text-xs">Paid</p>
-                        <p className="font-medium">{user.total_paid}</p>
+                      <div className={styles.mobileMetadata}>
+                        <p className={styles.metadataLabel}>Paid</p>
+                        <p className={styles.metadataValue}>{user.total_paid}</p>
                       </div>
                     </div>
-                    <div className="pt-4 text-sm">
+                    <div className={styles.mobileTransactions}>
                       <p>{user.total_transactions} transactions</p>
                     </div>
                   </div>
                 ))}
               </div>
-              <table className="hidden min-w-full rounded-md text-gray-900 md:table">
-                <thead className="rounded-md bg-gray-50 text-left text-sm font-normal">
+              <table className={styles.table}>
+                <thead className={styles.tableHead}>
                   <tr>
-                    <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
+                    <th scope="col" className={styles.nameHeader}>
                       Name
                     </th>
-                    <th scope="col" className="px-3 py-5 font-medium">
+                    <th scope="col" className={styles.header}>
                       Email
                     </th>
-                    <th scope="col" className="px-3 py-5 font-medium">
+                    <th scope="col" className={styles.header}>
                       Total Transactions
                     </th>
-                    <th scope="col" className="px-3 py-5 font-medium">
+                    <th scope="col" className={styles.header}>
                       Total Pending
                     </th>
-                    <th scope="col" className="px-4 py-5 font-medium">
+                    <th scope="col" className={styles.paidHeader}>
                       Total Paid
                     </th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-200 text-gray-900">
+                <tbody className={styles.tableBody}>
                   {users.map((user) => (
-                    <tr key={user.id} className="group">
-                      <td className="whitespace-nowrap bg-white py-5 pl-4 pr-3 text-sm text-black group-first-of-type:rounded-md group-last-of-type:rounded-md sm:pl-6">
-                        <div className="flex items-center gap-3">
+                    <tr key={user.id} className={styles.row}>
+                      <td className={styles.nameCell}>
+                        <div className={styles.userInfo}>
                           <Image
                             src={user.image_url}
-                            className="rounded-full"
+                            className={styles.avatar}
                             alt={`${user.name}'s profile picture`}
                             width={28}
                             height={28}
@@ -95,16 +96,16 @@ export default async function UsersTable({
                           <p>{user.name}</p>
                         </div>
                       </td>
-                      <td className="whitespace-nowrap bg-white px-4 py-5 text-sm">
+                      <td className={styles.cell}>
                         {user.email}
                       </td>
-                      <td className="whitespace-nowrap bg-white px-4 py-5 text-sm">
+                      <td className={styles.cell}>
                         {user.total_transactions}
                       </td>
-                      <td className="whitespace-nowrap bg-white px-4 py-5 text-sm">
+                      <td className={styles.cell}>
                         {user.total_pending}
                       </td>
-                      <td className="whitespace-nowrap bg-white px-4 py-5 text-sm group-first-of-type:rounded-md group-last-of-type:rounded-md">
+                      <td className={styles.paidCell}>
                         {user.total_paid}
                       </td>
                     </tr>

@@ -1,0 +1,33 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.pending {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.paid {
+  background-color: #22c55e;
+  color: #ffffff;
+}
+
+.pendingIcon {
+  margin-left: 0.25rem;
+  width: 1rem;
+  color: #6b7280;
+}
+
+.paidIcon {
+  margin-left: 0.25rem;
+  width: 1rem;
+  color: #ffffff;
+}

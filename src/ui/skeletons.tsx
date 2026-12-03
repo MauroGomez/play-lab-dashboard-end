@@ -1,18 +1,19 @@
+import styles from './skeletons.module.css';
 // Loading animation
 const shimmer =
-  'before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_2s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/60 before:to-transparent';
+  styles.shimmer;
 
 export function CardSkeleton() {
   return (
     <div
-      className={`${shimmer} relative overflow-hidden rounded-xl bg-gray-100 p-2 shadow-sm`}
+      className={`${shimmer} ${styles.card}`}
     >
-      <div className="flex p-4">
-        <div className="h-5 w-5 rounded-md bg-gray-200" />
-        <div className="ml-2 h-6 w-16 rounded-md bg-gray-200 text-sm font-medium" />
+      <div className={styles.cardHeader}>
+        <div className={styles.cardIcon} />
+        <div className={styles.cardTitle} />
       </div>
-      <div className="flex items-center justify-center truncate rounded-xl bg-white px-4 py-8">
-        <div className="h-7 w-20 rounded-md bg-gray-200" />
+      <div className={styles.cardBody}>
+        <div className={styles.cardValue} />
       </div>
     </div>
   );
@@ -31,13 +32,13 @@ export function CardsSkeleton() {
 
 export function RevenueChartSkeleton() {
   return (
-    <div className={`${shimmer} relative w-full overflow-hidden md:col-span-4`}>
-      <div className="mb-4 h-8 w-36 rounded-md bg-gray-100" />
-      <div className="rounded-xl bg-gray-100 p-4">
-        <div className="sm:grid-cols-13 mt-0 grid h-[410px] grid-cols-12 items-end gap-2 rounded-md bg-white p-4 md:gap-4" />
-        <div className="flex items-center pb-2 pt-6">
-          <div className="h-5 w-5 rounded-full bg-gray-200" />
-          <div className="ml-2 h-4 w-20 rounded-md bg-gray-200" />
+    <div className={`${shimmer} ${styles.chart}`}>
+      <div className={styles.sectionTitle} />
+      <div className={styles.chartSurface}>
+        <div className={styles.chartGrid} />
+        <div className={styles.footer}>
+          <div className={styles.footerIcon} />
+          <div className={styles.footerCaption} />
         </div>
       </div>
     </div>
@@ -46,15 +47,15 @@ export function RevenueChartSkeleton() {
 
 export function TransactionSkeleton() {
   return (
-    <div className="flex flex-row items-center justify-between border-b border-gray-100 py-4">
-      <div className="flex items-center">
-        <div className="mr-2 h-8 w-8 rounded-full bg-gray-200" />
-        <div className="min-w-0">
-          <div className="h-5 w-40 rounded-md bg-gray-200" />
-          <div className="mt-2 h-4 w-12 rounded-md bg-gray-200" />
+    <div className={styles.transaction}>
+      <div className={styles.userInfo}>
+        <div className={styles.avatar} />
+        <div className={styles.userDetails}>
+          <div className={styles.userName} />
+          <div className={styles.shortText} />
         </div>
       </div>
-      <div className="mt-2 h-4 w-12 rounded-md bg-gray-200" />
+      <div className={styles.shortText} />
     </div>
   );
 }
@@ -62,20 +63,20 @@ export function TransactionSkeleton() {
 export function LatestTransactionsSkeleton() {
   return (
     <div
-      className={`${shimmer} relative flex w-full flex-col overflow-hidden md:col-span-4`}
+      className={`${shimmer} ${styles.latestTransactions}`}
     >
-      <div className="mb-4 h-8 w-36 rounded-md bg-gray-100" />
-      <div className="flex grow flex-col justify-between rounded-xl bg-gray-100 p-4">
-        <div className="bg-white px-6">
+      <div className={styles.sectionTitle} />
+      <div className={styles.transactionsSurface}>
+        <div className={styles.transactionsList}>
           <TransactionSkeleton />
           <TransactionSkeleton />
           <TransactionSkeleton />
           <TransactionSkeleton />
           <TransactionSkeleton />
         </div>
-        <div className="flex items-center pb-2 pt-6">
-          <div className="h-5 w-5 rounded-full bg-gray-200" />
-          <div className="ml-2 h-4 w-20 rounded-md bg-gray-200" />
+        <div className={styles.footer}>
+          <div className={styles.footerIcon} />
+          <div className={styles.footerCaption} />
         </div>
       </div>
     </div>
@@ -86,15 +87,15 @@ export default function DashboardSkeleton() {
   return (
     <>
       <div
-        className={`${shimmer} relative mb-4 h-8 w-36 overflow-hidden rounded-md bg-gray-100`}
+        className={`${shimmer} ${styles.dashboardTitle}`}
       />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className={styles.cards}>
         <CardSkeleton />
         <CardSkeleton />
         <CardSkeleton />
         <CardSkeleton />
       </div>
-      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8">
+      <div className={styles.charts}>
         <RevenueChartSkeleton />
         <LatestTransactionsSkeleton />
       </div>
@@ -104,35 +105,35 @@ export default function DashboardSkeleton() {
 
 export function TableRowSkeleton() {
   return (
-    <tr className="w-full border-b border-gray-100 last-of-type:border-none [&:first-child>td:first-child]:rounded-tl-lg [&:first-child>td:last-child]:rounded-tr-lg [&:last-child>td:first-child]:rounded-bl-lg [&:last-child>td:last-child]:rounded-br-lg">
+    <tr className={styles.row}>
       {/* User Name and Image */}
-      <td className="relative overflow-hidden whitespace-nowrap py-3 pl-6 pr-3">
-        <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-full bg-gray-100"></div>
-          <div className="h-6 w-24 rounded bg-gray-100"></div>
+      <td className={styles.titleCell}>
+        <div className={styles.tableUser}>
+          <div className={styles.tableAvatar}></div>
+          <div className={styles.textPlaceholder}></div>
         </div>
       </td>
       {/* Email */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-32 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.wideTextPlaceholder}></div>
       </td>
       {/* Amount */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.shortTextPlaceholder}></div>
       </td>
       {/* Date */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.shortTextPlaceholder}></div>
       </td>
       {/* Status */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.shortTextPlaceholder}></div>
       </td>
       {/* Actions */}
-      <td className="whitespace-nowrap py-3 pl-6 pr-3">
-        <div className="flex justify-end gap-3">
-          <div className="h-[38px] w-[38px] rounded bg-gray-100"></div>
-          <div className="h-[38px] w-[38px] rounded bg-gray-100"></div>
+      <td className={styles.actionsCell}>
+        <div className={styles.tableActions}>
+          <div className={styles.actionButton}></div>
+          <div className={styles.actionButton}></div>
         </div>
       </td>
     </tr>
@@ -141,22 +142,22 @@ export function TableRowSkeleton() {
 
 export function TransactionsMobileSkeleton() {
   return (
-    <div className="mb-2 w-full rounded-md bg-white p-4">
-      <div className="flex items-center justify-between border-b border-gray-100 pb-8">
-        <div className="flex items-center">
-          <div className="mr-2 h-8 w-8 rounded-full bg-gray-100"></div>
-          <div className="h-6 w-16 rounded bg-gray-100"></div>
+    <div className={styles.mobileCard}>
+      <div className={styles.mobileHeader}>
+        <div className={styles.userInfo}>
+          <div className={styles.mobileAvatar}></div>
+          <div className={styles.shortTextPlaceholder}></div>
         </div>
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+        <div className={styles.shortTextPlaceholder}></div>
       </div>
-      <div className="flex w-full items-center justify-between pt-4">
+      <div className={styles.mobileDetails}>
         <div>
-          <div className="h-6 w-16 rounded bg-gray-100"></div>
-          <div className="mt-2 h-6 w-24 rounded bg-gray-100"></div>
+          <div className={styles.shortTextPlaceholder}></div>
+          <div className={styles.secondaryTextPlaceholder}></div>
         </div>
-        <div className="flex justify-end gap-2">
-          <div className="h-10 w-10 rounded bg-gray-100"></div>
-          <div className="h-10 w-10 rounded bg-gray-100"></div>
+        <div className={styles.actions}>
+          <div className={styles.mobileActionButton}></div>
+          <div className={styles.mobileActionButton}></div>
         </div>
       </div>
     </div>
@@ -165,22 +166,22 @@ export function TransactionsMobileSkeleton() {
 
 export function MoviesMobileSkeleton() {
   return (
-    <div className="mb-2 w-full rounded-md bg-white p-4">
-      <div className="flex items-center justify-between border-b border-gray-100 pb-8">
+    <div className={styles.mobileCard}>
+      <div className={styles.mobileHeader}>
         <div>
-          <div className="h-6 w-32 rounded bg-gray-100"></div>
-          <div className="mt-2 h-4 w-24 rounded bg-gray-100"></div>
+          <div className={styles.wideTextPlaceholder}></div>
+          <div className={styles.mobileDirector}></div>
         </div>
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+        <div className={styles.shortTextPlaceholder}></div>
       </div>
-      <div className="flex w-full items-center justify-between pt-4">
+      <div className={styles.mobileDetails}>
         <div>
-          <div className="h-4 w-32 rounded bg-gray-100"></div>
-          <div className="mt-2 h-4 w-40 rounded bg-gray-100"></div>
+          <div className={styles.mobileMetadata}></div>
+          <div className={styles.mobilePrices}></div>
         </div>
-        <div className="flex justify-end gap-2">
-          <div className="h-10 w-10 rounded bg-gray-100"></div>
-          <div className="h-10 w-10 rounded bg-gray-100"></div>
+        <div className={styles.actions}>
+          <div className={styles.mobileActionButton}></div>
+          <div className={styles.mobileActionButton}></div>
         </div>
       </div>
     </div>
@@ -189,38 +190,38 @@ export function MoviesMobileSkeleton() {
 
 export function MovieRowSkeleton() {
   return (
-    <tr className="w-full border-b border-gray-100 last-of-type:border-none [&:first-child>td:first-child]:rounded-tl-lg [&:first-child>td:last-child]:rounded-tr-lg [&:last-child>td:first-child]:rounded-bl-lg [&:last-child>td:last-child]:rounded-br-lg">
+    <tr className={styles.row}>
       {/* Title */}
-      <td className="relative overflow-hidden whitespace-nowrap py-3 pl-6 pr-3">
-        <div className="h-6 w-48 rounded bg-gray-100"></div>
-        <div className="mt-2 h-4 w-28 rounded bg-gray-100"></div>
+      <td className={styles.titleCell}>
+        <div className={styles.movieTitle}></div>
+        <div className={styles.movieMetadata}></div>
       </td>
       {/* Director */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-24 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.textPlaceholder}></div>
       </td>
       {/* Genre */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-20 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.genre}></div>
       </td>
       {/* Year */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.shortTextPlaceholder}></div>
       </td>
       {/* Prices */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
-        <div className="mt-2 h-4 w-16 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.shortTextPlaceholder}></div>
+        <div className={styles.rentalPrice}></div>
       </td>
       {/* Status */}
-      <td className="whitespace-nowrap px-3 py-3">
-        <div className="h-6 w-16 rounded bg-gray-100"></div>
+      <td className={styles.cell}>
+        <div className={styles.shortTextPlaceholder}></div>
       </td>
       {/* Actions */}
-      <td className="whitespace-nowrap py-3 pl-6 pr-3">
-        <div className="flex justify-end gap-3">
-          <div className="h-[38px] w-[38px] rounded bg-gray-100"></div>
-          <div className="h-[38px] w-[38px] rounded bg-gray-100"></div>
+      <td className={styles.actionsCell}>
+        <div className={styles.tableActions}>
+          <div className={styles.actionButton}></div>
+          <div className={styles.actionButton}></div>
         </div>
       </td>
     </tr>
@@ -229,10 +230,10 @@ export function MovieRowSkeleton() {
 
 export function MoviesTableSkeleton() {
   return (
-    <div className="mt-6 flow-root">
-      <div className="inline-block min-w-full align-middle">
-        <div className="rounded-lg bg-gray-50 p-2 md:pt-0">
-          <div className="md:hidden">
+    <div className={styles.root}>
+      <div className={styles.container}>
+        <div className={styles.surface}>
+          <div className={styles.mobileList}>
             <MoviesMobileSkeleton />
             <MoviesMobileSkeleton />
             <MoviesMobileSkeleton />
@@ -240,36 +241,36 @@ export function MoviesTableSkeleton() {
             <MoviesMobileSkeleton />
             <MoviesMobileSkeleton />
           </div>
-          <table className="hidden min-w-full text-gray-900 md:table">
-            <thead className="rounded-lg text-left text-sm font-normal">
+          <table className={styles.table}>
+            <thead className={styles.tableHead}>
               <tr>
-                <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
+                <th scope="col" className={styles.titleHeader}>
                   Title
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Director
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Genre
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Year
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Prices
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Status
                 </th>
                 <th
                   scope="col"
-                  className="relative pb-4 pl-3 pr-6 pt-2 sm:pr-6"
+                  className={styles.actionsHeader}
                 >
-                  <span className="sr-only">Edit</span>
+                  <span className={styles.srOnly}>Edit</span>
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white">
+            <tbody className={styles.tableBody}>
               <MovieRowSkeleton />
               <MovieRowSkeleton />
               <MovieRowSkeleton />
@@ -286,10 +287,10 @@ export function MoviesTableSkeleton() {
 
 export function TransactionsTableSkeleton() {
   return (
-    <div className="mt-6 flow-root">
-      <div className="inline-block min-w-full align-middle">
-        <div className="rounded-lg bg-gray-50 p-2 md:pt-0">
-          <div className="md:hidden">
+    <div className={styles.root}>
+      <div className={styles.container}>
+        <div className={styles.surface}>
+          <div className={styles.mobileList}>
             <TransactionsMobileSkeleton />
             <TransactionsMobileSkeleton />
             <TransactionsMobileSkeleton />
@@ -297,33 +298,33 @@ export function TransactionsTableSkeleton() {
             <TransactionsMobileSkeleton />
             <TransactionsMobileSkeleton />
           </div>
-          <table className="hidden min-w-full text-gray-900 md:table">
-            <thead className="rounded-lg text-left text-sm font-normal">
+          <table className={styles.table}>
+            <thead className={styles.tableHead}>
               <tr>
-                <th scope="col" className="px-4 py-5 font-medium sm:pl-6">
+                <th scope="col" className={styles.titleHeader}>
                   User
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Email
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Amount
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Date
                 </th>
-                <th scope="col" className="px-3 py-5 font-medium">
+                <th scope="col" className={styles.header}>
                   Status
                 </th>
                 <th
                   scope="col"
-                  className="relative pb-4 pl-3 pr-6 pt-2 sm:pr-6"
+                  className={styles.actionsHeader}
                 >
-                  <span className="sr-only">Edit</span>
+                  <span className={styles.srOnly}>Edit</span>
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white">
+            <tbody className={styles.tableBody}>
               <TableRowSkeleton />
               <TableRowSkeleton />
               <TableRowSkeleton />

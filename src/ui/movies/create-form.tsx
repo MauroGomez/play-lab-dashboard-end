@@ -257,7 +257,7 @@ export default function CreateMovieForm() {
           {isCreating && (
             <div className={styles.loadingOverlay}>
               <span className={styles.spinner} aria-hidden="true" />
-              <span className="sr-only">Creating movie...</span>
+              <span className={styles.srOnly}>Creating movie...</span>
             </div>
           )}
         </div>

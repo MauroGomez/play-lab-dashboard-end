@@ -1,0 +1,118 @@
+.empty {
+  margin-top: 1rem;
+  color: #9ca3af;
+}
+
+.chart {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .chart {
+    grid-column: span 4 / span 4;
+  }
+}
+
+.title {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.surface {
+  border-radius: 0.75rem;
+  background-color: #f9fafb;
+  padding: 1rem;
+}
+
+.grid {
+  margin-top: 0px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: flex-end;
+  gap: 0.5rem;
+  border-radius: 0.375rem;
+  background-color: #ffffff;
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    gap: 1rem;
+  }
+}
+
+.axis {
+  margin-bottom: 1.5rem;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #9ca3af;
+}
+
+@media (min-width: 640px) {
+  .axis {
+    display: flex;
+  }
+}
+
+.month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 0.375rem;
+  background-color: #93c5fd;
+}
+
+.monthLabel {
+  transform: translate(0, 0) rotate(-90deg);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #9ca3af;
+}
+
+@media (min-width: 640px) {
+  .monthLabel {
+    transform: none;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  padding-top: 1.5rem;
+}
+
+.icon {
+  height: 1.25rem;
+  width: 1.25rem;
+  color: #6b7280;
+}
+
+.caption {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #6b7280;
+}
