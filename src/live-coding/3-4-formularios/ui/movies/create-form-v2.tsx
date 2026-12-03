@@ -243,7 +243,7 @@ export default function CreateMovieForm() {
 
 function FieldErrors({ id, errors }: { id: string; errors?: string[] }) {
   return (
-    <div id={id} aria-live="polite" aria-atomic="true">
+    <div id={id}>
       {errors?.map((error) => (
         <p className={styles.error} key={error}>
           {error}
