@@ -2,7 +2,7 @@ import styles from './page.module.css';
 import CardWrapper from '@/ui/dashboard/cards';
 import RevenueChart from '@/ui/dashboard/revenue-chart';
 import LatestTransactions from '@/ui/dashboard/latest-transactions';
-import { lusitana } from '@/ui/fonts';
+import Header from '@/ui/header';
 import { Suspense } from 'react';
 import {
   RevenueChartSkeleton,
@@ -13,9 +13,7 @@ import {
 export default async function Page() {
   return (
     <main>
-      <h1 className={`${lusitana.className} ${styles.title}`}>
-        Dashboard
-      </h1>
+      <Header title="Resumen" />
       <div className={styles.cards}>
         <Suspense fallback={<CardsSkeleton />}>
           <CardWrapper />

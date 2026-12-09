@@ -1,4 +1,6 @@
 .chart {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 }
 
@@ -8,6 +10,10 @@
 }
 
 .surface {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
   border-radius: 0.75rem;
   background-color: #f9fafb;
   padding: 1rem;
@@ -29,7 +35,7 @@
 
 .axis {
   display: flex;
-  height: 250px;
+  height: 350px;
   flex-direction: column;
   justify-content: space-between;
   color: #9ca3af;
@@ -44,7 +50,7 @@
 
 .barArea {
   display: flex;
-  height: 250px;
+  height: 350px;
   align-items: flex-end;
 }
 
@@ -73,4 +79,10 @@
 .icon {
   width: 1.25rem;
   height: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .months {
+    gap: 1rem;
+  }
 }

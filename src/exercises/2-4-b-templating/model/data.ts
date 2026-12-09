@@ -14,7 +14,7 @@ export function getSummaryData() {
         numberOfUsers: 24,
         numberOfRentals: 42,
         numberOfSales: 18,
-        totalPaidTransactions: '$12,500.00',
+        totalPaidTransactions: '$12.500',
     };
 }
 

@@ -58,11 +58,13 @@ export async function getCardData() {
     // You can probably combine these into a single SQL query
     // However, we are intentionally splitting them to demonstrate
     // how to initialize multiple queries in parallel with JS.
-    const transactionCountPromise = sql`SELECT COUNT(*) FROM transactions`;
+    const transactionCountPromise = sql`SELECT
+         COUNT(*) FILTER (WHERE type = 'rental') AS rentals,
+         COUNT(*) FILTER (WHERE type = 'purchase') AS sales
+         FROM transactions`;
     const userCountPromise = sql`SELECT COUNT(*) FROM users`;
     const transactionStatusPromise = sql`SELECT
-         SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) AS "paid",
-         SUM(CASE WHEN status = 'pending' THEN amount ELSE 0 END) AS "pending"
+         SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) AS "paid"
          FROM transactions`;
 
     const data = await Promise.all([
@@ -71,16 +73,16 @@ export async function getCardData() {
       transactionStatusPromise,
     ]);
 
-    const numberOfTransactions = Number(data[0][0].count ?? '0');
+    const numberOfRentals = Number(data[0][0].rentals ?? '0');
+    const numberOfSales = Number(data[0][0].sales ?? '0');
     const numberOfUsers = Number(data[1][0].count ?? '0');
     const totalPaidTransactions = formatCurrency(data[2][0].paid ?? '0');
-    const totalPendingTransactions = formatCurrency(data[2][0].pending ?? '0');
 
     return {
       numberOfUsers,
-      numberOfTransactions,
+      numberOfRentals,
+      numberOfSales,
       totalPaidTransactions,
-      totalPendingTransactions,
     };
   } catch (error) {
     console.error('Database Error:', error);

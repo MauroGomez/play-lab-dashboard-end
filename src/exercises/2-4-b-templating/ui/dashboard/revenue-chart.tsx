@@ -20,7 +20,7 @@ export default function RevenueChart({ revenue }: { revenue: Revenue[] }) {
                   <div className={styles.barArea}>
                     <div
                       className={styles.bar}
-                      style={{ height: `${(month.revenue / 5000) * 250}px` }}
+                      style={{ height: `${(month.revenue / 5000) * 350}px` }}
                       title={`${month.month}: $${month.revenue}`}
                     />
                   </div>
