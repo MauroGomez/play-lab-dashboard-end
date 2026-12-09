@@ -11,7 +11,7 @@ export default async function LatestTransactions() {
   return (
     <div className={styles.panel}>
       <h2 className={`${lusitana.className} ${styles.title}`}>
-        Latest Purchases &amp; Rentals
+        Últimas ventas y alquileres
       </h2>
       <div className={styles.surface}>
         <div className={styles.list}>
@@ -29,7 +29,7 @@ export default async function LatestTransactions() {
                 <div className={styles.userInfo}>
                   <Image
                     src={transaction.image_url}
-                    alt={`${transaction.name}'s profile picture`}
+                    alt={`Foto de perfil de ${transaction.name}`}
                     className={styles.avatar}
                     width={32}
                     height={32}
@@ -54,7 +54,7 @@ export default async function LatestTransactions() {
         </div>
         <div className={styles.footer}>
           <ArrowPathIcon className={styles.icon} />
-          <h3 className={styles.caption}>Updated just now</h3>
+          <h3 className={styles.caption}>Actualizado hace un momento</h3>
         </div>
       </div>
     </div>

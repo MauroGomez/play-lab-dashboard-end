@@ -3,35 +3,35 @@ import {
   BanknotesIcon,
   ClockIcon,
   UserGroupIcon,
-  InboxIcon,
+  ShoppingBagIcon,
 } from '@heroicons/react/24/outline';
 import { lusitana } from '@/ui/fonts';
 import { getCardData } from '@/model/data';
 
 const iconMap = {
-  collected: BanknotesIcon,
+  banknotes: BanknotesIcon,
   users: UserGroupIcon,
-  pending: ClockIcon,
-  transactions: InboxIcon,
+  clock: ClockIcon,
+  shoppingBag: ShoppingBagIcon,
 };
 
 export default async function CardWrapper() {
   const {
-    numberOfTransactions,
+    numberOfRentals,
+    numberOfSales,
     numberOfUsers,
     totalPaidTransactions,
-    totalPendingTransactions,
   } = await getCardData();
 
   return (
     <>
-      <Card title="Collected" value={totalPaidTransactions} type="collected" />
-      <Card title="Pending" value={totalPendingTransactions} type="pending" />
-      <Card title="Total Transactions" value={numberOfTransactions} type="transactions" />
+      <Card title="Ingresos" value={totalPaidTransactions} icon="banknotes" />
+      <Card title="Total alquileres" value={numberOfRentals} icon="clock" />
+      <Card title="Total ventas" value={numberOfSales} icon="shoppingBag" />
       <Card
-        title="Total Users"
+        title="Total usuarios"
         value={numberOfUsers}
-        type="users"
+        icon="users"
       />
     </>
   );
@@ -40,13 +40,13 @@ export default async function CardWrapper() {
 export function Card({
   title,
   value,
-  type,
+  icon,
 }: {
   title: string;
   value: number | string;
-  type: 'transactions' | 'users' | 'pending' | 'collected';
+  icon: keyof typeof iconMap;
 }) {
-  const Icon = iconMap[type];
+  const Icon = iconMap[icon];
 
   return (
     <div className={styles.card}>

@@ -17,13 +17,13 @@ export default async function RevenueChart() {
   const { yAxisLabels, topLabel } = generateYAxis(revenue);
 
   if (!revenue || revenue.length === 0) {
-    return <p className={styles.empty}>No data available.</p>;
+    return <p className={styles.empty}>No hay datos disponibles.</p>;
   }
 
   return (
     <div className={styles.chart}>
       <h2 className={`${lusitana.className} ${styles.title}`}>
-        Recent Revenue
+        Ingresos recientes
       </h2>
       <div className={styles.surface}>
         <div className={styles.grid}>
@@ -55,7 +55,7 @@ export default async function RevenueChart() {
         </div>
         <div className={styles.footer}>
           <CalendarIcon className={styles.icon} />
-          <h3 className={styles.caption}>Last 12 months</h3>
+          <h3 className={styles.caption}>Últimos 12 meses</h3>
         </div>
       </div>
     </div>
