@@ -1,0 +1,88 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.surface {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.75rem;
+  background-color: #f9fafb;
+  padding: 1rem;
+}
+
+.scrollContainer {
+  overflow-x: auto;
+  border-radius: 0.375rem;
+  background-color: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.5rem;
+  min-width: 440px;
+  padding: 1rem;
+}
+
+.axis {
+  display: flex;
+  height: 350px;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.barArea {
+  display: flex;
+  height: 350px;
+  align-items: flex-end;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 0.375rem;
+  background-color: #93c5fd;
+}
+
+.monthLabel {
+  margin-top: 0.5rem;
+  color: #9ca3af;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .months {
+    gap: 1rem;
+  }
+}
