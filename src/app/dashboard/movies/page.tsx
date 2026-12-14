@@ -1,11 +1,28 @@
-import { getMovies } from '@/model/data';
+import { getMoviesPagesUncached } from '@/model/data';
 import MoviesView from '@/ui/movies/view';
+import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
+import { can } from '@/lib/authorization';
 
-export default async function MoviesPage({ searchParams }: {
-  searchParams: Promise<{ query?: string }>;
+export const metadata: Metadata = {
+  title: 'Movies',
+};
+
+export default async function Page(props: {
+  searchParams?: Promise<{
+    query?: string;
+    page?: string;
+  }>;
 }) {
-  const { query } = await searchParams;
-  const movies = getMovies(query);
+  if (!(await can('movies:read'))) redirect('/dashboard');
 
-  return <MoviesView movies={movies} query={query} />;
+  const searchParams = await props.searchParams;
+  const query = searchParams?.query || '';
+  const currentPage = Number(searchParams?.page) || 1;
+
+  const totalPages = await getMoviesPagesUncached(query);
+
+  return (
+    <MoviesView query={query} currentPage={currentPage} totalPages={totalPages} />
+  );
 }

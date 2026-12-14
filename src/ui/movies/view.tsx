@@ -1,19 +1,28 @@
-import { Movie } from '@/model/definitions';
-import Header from '@/ui/header';
-import SearchForm from '@/ui/search-form';
-import MoviesTable from '@/ui/movies/table';
-import { CreateMovie } from '@/ui/movies/buttons';
-import styles from './view.module.css';
+import { CreateMovie } from "@/ui/movies/buttons";
+import Header from "../header";
+import MoviesTable from "@/ui/movies/table";
+import Search from "@/ui/search";
+import styles from "./view.module.css";
+import Pagination from "@/ui/pagination";
+import { Suspense } from "react";
+import { MoviesTableSkeleton } from "@/ui/skeletons";
+import { can } from '@/lib/authorization';
 
-export default function MoviesView({ movies, query }: { movies: Movie[]; query?: string }) {
-  return (
-    <div className={styles.container}>
-      <Header title="Movies" />
-      <div className={styles.toolbar}>
-        <SearchForm query={query} placeholder="Search movies..." />
-        <CreateMovie />
-      </div>
-      <MoviesTable movies={movies} />
-    </div>
-  );
+export default async function MoviesView({ query, currentPage, totalPages }: { query: string; currentPage: number; totalPages: number }) {
+    const canCreate = await can('movies:create');
+    return (
+        <div className={styles.container}>
+            <Header title="Movies" />
+            <div className={styles.toolbar}>
+                <Search placeholder="Search movies..." />
+                {canCreate && <CreateMovie />}
+            </div>
+            <Suspense key={query + currentPage} fallback={<MoviesTableSkeleton/>}>
+                <MoviesTable query={query} currentPage={currentPage} />
+            </Suspense>
+            <div className={styles.pagination}>
+                <Pagination totalPages={totalPages} />
+            </div>
+        </div>
+    );
 }

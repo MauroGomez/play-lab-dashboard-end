@@ -1,13 +1,11 @@
 import Image from 'next/image';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
-import type { LatestTransaction } from '@/model/definitions';
+import { getLatestTransactions } from '@/model/data';
 import styles from './latest-transactions.module.css';
 
-export default function LatestTransactions({
-  transactions,
-}: {
-  transactions: LatestTransaction[];
-}) {
+export default async function LatestTransactions() {
+  const transactions = await getLatestTransactions();
+
   return (
     <section className={styles.panel}>
       <h2 className={styles.title}>Últimas ventas y alquileres</h2>

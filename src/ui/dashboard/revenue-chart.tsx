@@ -1,8 +1,10 @@
 import { CalendarIcon } from '@heroicons/react/24/outline';
-import type { Revenue } from '@/model/definitions';
+import { getRevenue } from '@/model/data';
 import styles from './revenue-chart.module.css';
 
-export default function RevenueChart({ revenue }: { revenue: Revenue[] }) {
+export default async function RevenueChart() {
+  const revenue = await getRevenue();
+
   return (
     <section className={styles.chart}>
       <h2 className={styles.title}>Ingresos recientes</h2>
