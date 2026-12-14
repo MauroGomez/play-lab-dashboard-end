@@ -79,7 +79,7 @@
 }
 
 .table {
-  display: none;
+  display: table;
   min-width: 100%;
   color: rgb(17 24 39);
 }
