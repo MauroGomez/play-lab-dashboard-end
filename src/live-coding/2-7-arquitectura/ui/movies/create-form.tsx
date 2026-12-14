@@ -1,4 +1,3 @@
-import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
   ClockIcon,
@@ -173,9 +172,9 @@ export default function CreateMovieForm() {
         <Link href="/dashboard/movies" className={styles.cancelButton}>
           Cancel
         </Link>
-        <Button type="submit">
+        <button type="button">
           Create Movie
-        </Button>
+        </button>
       </div>
     </form>
   );

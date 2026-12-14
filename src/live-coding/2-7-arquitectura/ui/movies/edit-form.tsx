@@ -1,5 +1,4 @@
 import type { Movie } from '@/model/definitions';
-import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
   ClockIcon,
@@ -92,7 +91,7 @@ export default function EditMovieForm({ movie }: { movie: Movie }) {
             <div className={styles.inputWrapper}>
               <input
                 id="release-year"
-                name="releaseYear"
+                name="release_year"
                 defaultValue={movie.release_year}
                 type="number"
                 placeholder="2024"
@@ -181,9 +180,9 @@ export default function EditMovieForm({ movie }: { movie: Movie }) {
         <Link href="/dashboard/movies" className={styles.cancelButton}>
           Cancel
         </Link>
-        <Button type="submit">
+        <button type="button">
           Edit Movie
-        </Button>
+        </button>
       </div>
     </form>
   );

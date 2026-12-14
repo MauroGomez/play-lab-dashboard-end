@@ -9,7 +9,7 @@ export default function MoviesPage() {
       <div>
       {movies.map((movie) => (
         <div key={movie.id}>
-          {movie.title} ({movie.year})
+          {movie.title} ({movie.release_year})
         </div>
       ))}
       </div>

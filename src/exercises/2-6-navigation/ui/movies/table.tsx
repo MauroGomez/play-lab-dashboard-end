@@ -19,7 +19,7 @@ export default function MoviesTable({ movies }: { movies: Movie[] }) {
               {movies.map((movie) => (
                 <tr key={movie.id} className={styles.row}>
                   <td className={styles.titleCell}>{movie.title}</td>
-                  <td className={styles.cell}>{movie.year}</td>
+                  <td className={styles.cell}>{movie.release_year}</td>
                   <td className={styles.actionsCell}>
                     <div className={styles.tableActions}>
                       <UpdateMovie id={movie.id} />
