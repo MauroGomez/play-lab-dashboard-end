@@ -3,7 +3,7 @@ import NavLinks from '@/ui/dashboard/nav-links';
 import Logo from '@/ui/logo';
 import styles from './sidenav.module.css';
 
-export default async function SideNav() {
+export default function SideNav() {
   return (
     <div className={styles.root}>
       <Link
