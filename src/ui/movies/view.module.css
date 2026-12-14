@@ -1,0 +1,38 @@
+.container {
+  width: 100%;
+}
+
+/* Eliminar de acá si voy a usar el componente Header en todos lados*/
+.header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Eliminar de acá si voy a usar el componente Header en todos lados*/
+.title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.pagination {
+  margin-top: 1.25rem;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    margin-top: 2rem;
+  }
+}
