@@ -12,7 +12,7 @@ export default async function MoviesPage({ searchParams }: any) {
       <div>
         {movies.map((movie) => (
           <div key={movie.id}>
-            {movie.title} ({movie.year})
+            {movie.title} ({movie.release_year})
           </div>
         ))}
       </div>

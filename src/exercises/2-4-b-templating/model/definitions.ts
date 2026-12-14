@@ -1,7 +1,7 @@
 export type Movie = {
   id: string;
   title: string;
-  year: number;
+  release_year: number;
 };
 
 export type Revenue = {

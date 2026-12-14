@@ -16,7 +16,7 @@ export default async function MoviesPage({ searchParams }: {
       <div className={styles.list}>
         {movies.map((movie) => (
           <div key={movie.id} className={styles.movie}>
-            {movie.title} ({movie.year})
+            {movie.title} ({movie.release_year})
           </div>
         ))}
       </div>

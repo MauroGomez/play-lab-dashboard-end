@@ -31,7 +31,7 @@ const MovieFormSchema = z.object({
   title: z.string().min(1, { message: 'Please enter a title.' }),
   director: z.string().min(1, { message: 'Please enter a director.' }),
   genre: z.string().min(1, { message: 'Please enter a genre.' }),
-  releaseYear: z.coerce
+  release_year: z.coerce
     .number()
     .int()
     .min(1888, { message: 'Please enter a valid release year.' }),
@@ -69,7 +69,7 @@ export type MovieState = {
     title?: string[];
     director?: string[];
     genre?: string[];
-    releaseYear?: string[];
+    release_year?: string[];
     rating?: string[];
     durationMinutes?: string[];
     purchasePrice?: string[];
@@ -237,7 +237,7 @@ export async function updateMovie(
     title: formData.get('title'),
     director: formData.get('director'),
     genre: formData.get('genre'),
-    releaseYear: formData.get('releaseYear'),
+    release_year: formData.get('release_year'),
     rating: formData.get('rating'),
     durationMinutes: formData.get('durationMinutes'),
     purchasePrice: formData.get('purchasePrice'),
@@ -256,7 +256,7 @@ export async function updateMovie(
     title,
     director,
     genre,
-    releaseYear,
+    release_year,
     rating,
     durationMinutes,
     purchasePrice,
@@ -274,7 +274,7 @@ export async function updateMovie(
         title = ${title},
         director = ${director},
         genre = ${genre},
-        release_year = ${releaseYear},
+        release_year = ${release_year},
         rating = ${rating},
         duration_minutes = ${durationMinutes},
         purchase_price = ${purchasePriceInCents},
