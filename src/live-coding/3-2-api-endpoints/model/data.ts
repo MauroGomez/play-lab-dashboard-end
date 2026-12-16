@@ -1,7 +1,7 @@
 import { sql } from '@/lib/db';
-import { Movie, MovieInput } from '@/model/definitions';
+import type { Movie, MovieInput } from './definitions';
 
-export async function getMovies() {
+export async function getMovies(query: string | null = null) {
   const movies = await sql<Movie[]>`
     SELECT
       id,
@@ -15,70 +15,11 @@ export async function getMovies() {
       rental_price,
       status
     FROM movies
+    WHERE title ILIKE ${`%${query ?? ''}%`}
     ORDER BY title ASC
   `;
 
   return movies;
-}
-
-export async function getMovie(id: string) {
-  const movies = await sql<Movie[]>`
-    SELECT
-      id,
-      title,
-      director,
-      genre,
-      release_year,
-      rating,
-      duration_minutes,
-      purchase_price,
-      rental_price,
-      status
-    FROM movies
-    WHERE id = ${id}
-  `;
-
-  return movies[0];
-}
-
-export async function createMovie(movie: MovieInput) {
-  const movies = await sql<Movie[]>`
-    INSERT INTO movies (
-      title,
-      director,
-      genre,
-      release_year,
-      rating,
-      duration_minutes,
-      purchase_price,
-      rental_price,
-      status
-    )
-    VALUES (
-      ${movie.title},
-      ${movie.director},
-      ${movie.genre},
-      ${movie.release_year},
-      ${movie.rating},
-      ${movie.duration_minutes},
-      ${movie.purchase_price},
-      ${movie.rental_price},
-      ${movie.status}
-    )
-    RETURNING
-      id,
-      title,
-      director,
-      genre,
-      release_year,
-      rating,
-      duration_minutes,
-      purchase_price,
-      rental_price,
-      status
-  `;
-
-  return movies[0];
 }
 
 export async function updateMovie(id: string, movie: MovieInput) {
@@ -109,14 +50,4 @@ export async function updateMovie(id: string, movie: MovieInput) {
   `;
 
   return movies[0];
-}
-
-export async function deleteMovie(id: string) {
-  const movies = await sql<{ id: string }[]>`
-    DELETE FROM movies
-    WHERE id = ${id}
-    RETURNING id
-  `;
-
-  return Boolean(movies[0]);
 }
