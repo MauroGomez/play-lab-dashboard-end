@@ -1,5 +1,5 @@
 import { getUsers } from '@/model/data';
-import UsersTable from '@/ui/users/table';
+import UsersView from '@/ui/users/view';
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { can } from '@/lib/authorization';
@@ -22,8 +22,6 @@ export default async function Page(props: {
   const users = await getUsers(query);
 
   return (
-    <main>
-      <UsersTable users={users} />
-    </main>
+    <UsersView users={users} />
   );
 }

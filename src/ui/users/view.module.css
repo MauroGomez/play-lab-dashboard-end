@@ -1,0 +1,17 @@
+.container {
+  width: 100%;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    margin-top: 2rem;
+  }
+}
