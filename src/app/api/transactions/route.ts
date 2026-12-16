@@ -16,24 +16,24 @@ const CreateTransaction = z.object({
 
 export async function POST(request: Request) {
   const formData = await request.formData();
-  const validatedFields = CreateTransaction.safeParse({
+  const validationResult = CreateTransaction.safeParse({
     userId: formData.get('userId'),
     movieId: formData.get('movieId'),
     type: formData.get('type'),
     status: formData.get('status'),
   });
 
-  if (!validatedFields.success) {
+  if (!validationResult.success) {
     return NextResponse.json(
       {
-        errors: validatedFields.error.flatten().fieldErrors,
+        errors: validationResult.error.flatten().fieldErrors,
         message: 'Missing Fields. Failed to Create Transaction.',
       },
       { status: 400 },
     );
   }
 
-  const { userId, movieId, type, status } = validatedFields.data;
+  const { userId, movieId, type, status } = validationResult.data;
   const date = new Date().toISOString().split('T')[0];
 
   try {

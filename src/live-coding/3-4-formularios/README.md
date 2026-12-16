@@ -7,16 +7,16 @@ Estos archivos son versiones para copiar progresivamente a la aplicación durant
 | Paso | Archivos | Qué se incorpora |
 | --- | --- | --- |
 | 1 | `ui/movies/create-form-v1.tsx` | Adaptación de FormData, POST con fetch y navegación. Sin validación ni manejo de errores. Usar inicialmente el endpoint de 3-2. |
-| 2 | `model/validation.ts`, `model/definitions.ts` | MovieSchema completo, MovieInputSchema con omit e inferencia de Movie y MovieInput. |
-| 3 | `app/api/movies/route.ts` | Leer el JSON como unknown, validar con safeParse, responder 400 con errores por campo y persistir result.data. |
+| 2 | `model/definitions.ts` | MovieSchema completo, MovieInputSchema con omit e inferencia de Movie y MovieInput. |
+| 3 | `app/api/movies/route.ts` | Leer el JSON como unknown, validar con safeParse, responder 400 con errores por campo y persistir validationResult.data. |
 | 4 | `ui/movies/create-form-v2.tsx` | Mostrar los errores enviados por el servidor. Todavía no hay validación local. |
-| 5 | `ui/movies/create-form-v3.tsx` | Validar también en el cliente al enviar y enviar result.data. |
+| 5 | `ui/movies/create-form-v3.tsx` | Validar también en el cliente al enviar y enviar validationResult.data. |
 | 6 | `ui/movies/create-form-v4.tsx` | Agregar try/catch para fallos de comunicación, manteniendo el manejo de respuestas HTTP con error. |
 | 7 | `lib/actions.ts`, `ui/movies/create-form-v5.tsx` | Reemplazar fetch por una Server Action que vuelve a validar, invalida la ruta y redirige. |
 
-Copiar cada formulario a `src/ui/movies/create-form.tsx` y los demás archivos a sus rutas equivalentes bajo `src/`. `model/definitions.ts` contiene solo las definiciones de Movie y MovieInput para reemplazar en el archivo existente: conservar los demás tipos. Si MovieInput todavía está declarado en `data.ts`, retirarlo e importarlo desde `definitions.ts`; actualizar también sus consumidores.
+Copiar cada formulario a `src/ui/movies/create-form.tsx` y los demás archivos a sus rutas equivalentes bajo `src/`. `model/definitions.ts` contiene los esquemas de películas, MovieFormErrors y los tipos inferidos Movie y MovieInput para incorporar al archivo existente: conservar las demás definiciones. Si MovieInput todavía está declarado en `data.ts`, retirarlo e importarlo desde `definitions.ts`; actualizar también sus consumidores.
 
-El módulo `validation.ts` de esta secuencia expone los esquemas y MovieFormErrors. Se usa safeParse directamente para mostrar el resultado que ofrece Zod, sin introducir validateMovie. No reemplazar sin ajustes el módulo de una aplicación final cuyos otros consumidores todavía usen esa función: migrarlos o conservar temporalmente la función existente.
+Los esquemas y tipos se reúnen en `definitions.ts`, sin dependencias exclusivas del servidor. Se usa safeParse directamente para mostrar el resultado que ofrece Zod, sin introducir validateMovie. La guía todavía menciona `validation.ts`; en esta secuencia se usa la organización actual del modelo.
 
 ## Adaptación y validación
 

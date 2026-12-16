@@ -35,34 +35,6 @@ export const MovieInputSchema = MovieSchema.omit({ id: true });
 export type MovieFormErrors =
   z.inferFlattenedErrors<typeof MovieInputSchema>['fieldErrors'];
 
-type ValidateMovieResult =
-    {
-      success: true;
-      data: MovieInput;
-    }
-  | {
-      success: false;
-      fieldErrors: MovieFormErrors;
-      message: string;
-    };
-
-export function validateMovie(input: unknown): ValidateMovieResult {
-  const result = MovieInputSchema.safeParse(input);
-
-  if (!result.success) {
-    return {
-      success: false,
-      fieldErrors: result.error.flatten().fieldErrors,
-      message: 'Please fix the field errors.',
-    };
-  }
-
-  return {
-    success: true,
-    data: result.data,
-  };
-}
-
 export type Role = 'admin' | 'editor' | 'viewer';
 
 export type StaffUser = {

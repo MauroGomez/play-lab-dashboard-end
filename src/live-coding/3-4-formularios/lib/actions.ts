@@ -16,17 +16,17 @@ type CreateMovieState = {
 export async function createMovie(
   movieData: unknown,
 ): Promise<CreateMovieState> {
-  const result = MovieInputSchema.safeParse(movieData);
+  const validationResult = MovieInputSchema.safeParse(movieData);
 
-  if (!result.success) {
+  if (!validationResult.success) {
     return {
-      errors: result.error.flatten().fieldErrors,
+      errors: validationResult.error.flatten().fieldErrors,
       message: 'Please fix the field errors.',
     };
   }
 
   try {
-    await model.createMovie(result.data);
+    await model.createMovie(validationResult.data);
   } catch (error) {
     return {
       errors: {},

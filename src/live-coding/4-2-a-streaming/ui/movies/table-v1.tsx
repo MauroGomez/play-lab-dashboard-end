@@ -3,7 +3,7 @@ import { UpdateMovie } from '@/ui/movies/buttons';
 import DeleteMovie from '@/ui/movies/delete-button';
 import MovieStatus from '@/ui/movies/status';
 import styles from './table.module.css';
-import { getFilteredMovies } from '@/model/data';
+import { getMovies } from '@/model/data';
 
 export default async function MoviesTable({
   query,
@@ -13,7 +13,7 @@ export default async function MoviesTable({
   currentPage: number;
 }) {
 
-  const movies = await getFilteredMovies(query, currentPage);
+  const movies = await getMovies(query, currentPage);
 
   return (
     <div className={styles.root}>

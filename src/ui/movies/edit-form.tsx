@@ -39,10 +39,10 @@ export default function EditMovieForm({ movie }: { movie: Movie }) {
       rental_price: Math.round(Number(formData.get('rental_price')) * 100),
       status: formData.get('status')  // Returns null when no option is selected
     };
-    const result = MovieInputSchema.safeParse(movieData);
+    const validationResult = MovieInputSchema.safeParse(movieData);
 
-    if (!result.success) {
-      setFieldErrors(result.error.flatten().fieldErrors);
+    if (!validationResult.success) {
+      setFieldErrors(validationResult.error.flatten().fieldErrors);
       setErrorMessage('Please fix the field errors.');
       return;
     }

@@ -37,10 +37,10 @@ export default function CreateMovieForm() {
     setFieldErrors({});
     setErrorMessage(null);
 
-    const result = MovieInputSchema.safeParse(movieData);
+    const validationResult = MovieInputSchema.safeParse(movieData);
 
-    if (!result.success) {
-      setFieldErrors(result.error.flatten().fieldErrors);
+    if (!validationResult.success) {
+      setFieldErrors(validationResult.error.flatten().fieldErrors);
       setErrorMessage('Please fix the field errors.');
       return;
     }
@@ -50,7 +50,7 @@ export default function CreateMovieForm() {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(result.data),
+      body: JSON.stringify(validationResult.data),
     });
 
     if (!response.ok) {

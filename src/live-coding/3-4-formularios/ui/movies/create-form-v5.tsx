@@ -36,17 +36,17 @@ export default function CreateMovieForm() {
     setFieldErrors({});
     setErrorMessage(null);
 
-    const result = MovieInputSchema.safeParse(movieData);
+    const validationResult = MovieInputSchema.safeParse(movieData);
 
-    if (!result.success) {
-      setFieldErrors(result.error.flatten().fieldErrors);
+    if (!validationResult.success) {
+      setFieldErrors(validationResult.error.flatten().fieldErrors);
       setErrorMessage('Please fix the field errors.');
       return;
     }
 
     // En caso de éxito, la acción invalida la ruta y redirige.
     // Solo retorna un resultado cuando hay errores.
-    const actionResult = await createMovie(result.data);
+    const actionResult = await createMovie(validationResult.data);
 
     if (!actionResult.success) {
       setFieldErrors(actionResult.errors);

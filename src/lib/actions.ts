@@ -25,7 +25,7 @@ export async function createTransaction(prevState: State, formData: FormData) {
   }
 
   // Validate form fields using Zod
-  const validatedFields = TransactionFormSchema.safeParse({
+  const validationResult = TransactionFormSchema.safeParse({
     user_id: formData.get('user_id'),
     movie_id: formData.get('movie_id'),
     type: formData.get('type'),
@@ -33,14 +33,14 @@ export async function createTransaction(prevState: State, formData: FormData) {
   });
 
   // If form validation fails, return errors early. Otherwise, continue.
-  if (!validatedFields.success) {
+  if (!validationResult.success) {
     return {
-      errors: validatedFields.error.flatten().fieldErrors,
+      errors: validationResult.error.flatten().fieldErrors,
       message: 'Missing Fields. Failed to Create Transaction.',
     };
   }
 
-  const { movie_id, type } = validatedFields.data;
+  const { movie_id, type } = validationResult.data;
   const date = new Date().toISOString().split('T')[0];
 
   try {
@@ -53,7 +53,7 @@ export async function createTransaction(prevState: State, formData: FormData) {
     const amount = type === 'purchase' ? movie.purchase_price : movie.rental_price;
 
     await model.createTransaction({
-      ...validatedFields.data,
+      ...validationResult.data,
       amount,
       date,
     });
@@ -76,21 +76,21 @@ export async function updateTransaction(
     return { message: 'Unauthorized: you cannot update transactions.' };
   }
 
-  const validatedFields = TransactionFormSchema.safeParse({
+  const validationResult = TransactionFormSchema.safeParse({
     user_id: formData.get('user_id'),
     movie_id: formData.get('movie_id'),
     type: formData.get('type'),
     status: formData.get('status'),
   });
 
-  if (!validatedFields.success) {
+  if (!validationResult.success) {
     return {
-      errors: validatedFields.error.flatten().fieldErrors,
+      errors: validationResult.error.flatten().fieldErrors,
       message: 'Missing Fields. Failed to Update Transaction.',
     };
   }
 
-  const { movie_id, type } = validatedFields.data;
+  const { movie_id, type } = validationResult.data;
 
   try {
     const movie = await model.getMovie(movie_id);
@@ -103,7 +103,7 @@ export async function updateTransaction(
       type === 'purchase' ? movie.purchase_price : movie.rental_price;
 
     await model.updateTransaction(id, {
-      ...validatedFields.data,
+      ...validationResult.data,
       amount,
     });
   } catch (error) {
@@ -139,18 +139,18 @@ export async function createMovie(
     };
   }
 
-  const result = MovieInputSchema.safeParse(movieData);
+  const validationResult = MovieInputSchema.safeParse(movieData);
 
-  if (!result.success) {
+  if (!validationResult.success) {
     return {
       success: false,
-      errors: result.error.flatten().fieldErrors,
+      errors: validationResult.error.flatten().fieldErrors,
       message: 'Please fix the field errors.',
     };
   }
 
   try {
-    await model.createMovie(result.data);
+    await model.createMovie(validationResult.data);
   } catch (error) {
     return {
       success: false,
@@ -185,18 +185,18 @@ export async function updateMovie(
     };
   }
 
-  const result = MovieInputSchema.safeParse(movieData);
+  const validationResult = MovieInputSchema.safeParse(movieData);
 
-  if (!result.success) {
+  if (!validationResult.success) {
     return {
       success: false,
-      errors: result.error.flatten().fieldErrors,
+      errors: validationResult.error.flatten().fieldErrors,
       message: 'Please fix the field errors.',
     };
   }
 
   try {
-    await model.updateMovie(id, result.data);
+    await model.updateMovie(id, validationResult.data);
   } catch (error) {
     return {
       success: false,

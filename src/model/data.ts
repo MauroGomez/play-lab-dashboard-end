@@ -316,11 +316,6 @@ export async function getMovies(
   }
 }
 
-// Keep pagination defaults for live-codings until they are migrated.
-export async function getFilteredMovies(query: string = '', currentPage: number = 1) {
-  return getMovies(query, currentPage);
-}
-
 export async function getMovieSummaries() {
   try {
     const movies = await sql<MovieField[]>`

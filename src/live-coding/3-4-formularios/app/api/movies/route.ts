@@ -15,12 +15,12 @@ export async function POST(request: Request) {
   }
 
   // Para demostrar latencia, agregar temporalmente aquí una demora de 2 segundos.
-  const result = MovieInputSchema.safeParse(body);
+  const validationResult = MovieInputSchema.safeParse(body);
 
-  if (!result.success) {
+  if (!validationResult.success) {
     return NextResponse.json(
       {
-        errors: result.error.flatten().fieldErrors,
+        errors: validationResult.error.flatten().fieldErrors,
         message: 'Please fix the field errors.',
       },
       { status: 400 },
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const movie = await createMovie(result.data);
+    const movie = await createMovie(validationResult.data);
 
     return NextResponse.json(movie, { status: 201 });
   } catch (error) {

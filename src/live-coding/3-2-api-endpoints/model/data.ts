@@ -1,7 +1,7 @@
 import { sql } from '@/lib/db';
 import type { Movie, MovieInput } from './definitions';
 
-export async function getMovies(query: string | null = null) {
+export async function getMovies(query: string = '') {
   const movies = await sql<Movie[]>`
     SELECT
       id,
@@ -15,7 +15,7 @@ export async function getMovies(query: string | null = null) {
       rental_price,
       status
     FROM movies
-    WHERE title ILIKE ${`%${query ?? ''}%`}
+    WHERE title ILIKE ${`%${query}%`}
     ORDER BY title ASC
   `;
 

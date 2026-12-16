@@ -1,7 +1,7 @@
 'use client';
 
 import { createMovie } from '@/lib/actions';
-import { type MovieFormErrors, validateMovie } from '@/model/definitions';
+import { type MovieFormErrors, MovieInputSchema } from '@/model/definitions';
 import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
@@ -39,11 +39,11 @@ export default function CreateMovieForm() {
       rental_price: Math.round(Number(formData.get('rental_price')) * 100),
       status: formData.get('status')  // Returns null when no option is selected
     };
-    const validationResult = validateMovie(movieData);
+    const validationResult = MovieInputSchema.safeParse(movieData);
 
     if (!validationResult.success) {
-      setFieldErrors(validationResult.fieldErrors);
-      setErrorMessage(validationResult.message);
+      setFieldErrors(validationResult.error.flatten().fieldErrors);
+      setErrorMessage('Please fix the field errors.');
       return;
     } else {
       toast.success('Movie created successfully!');
