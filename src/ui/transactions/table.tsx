@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { UpdateTransaction, DeleteTransaction } from '@/ui/transactions/buttons';
 import TransactionStatus from '@/ui/transactions/status';
 import { formatDateToLocal, formatCurrency } from '@/lib/utils';
-import { getFilteredTransactions } from '@/model/data';
+import { getTransactions } from '@/model/data';
 import { can } from '@/lib/authorization';
 
 export default async function TransactionsTable({
@@ -15,7 +15,7 @@ export default async function TransactionsTable({
 }) {
   const canUpdate = await can('transactions:update');
   const canDelete = await can('transactions:delete');
-  const transactions = await getFilteredTransactions(query, currentPage);
+  const transactions = await getTransactions(query, currentPage);
 
   return (
     <div className={styles.root}>

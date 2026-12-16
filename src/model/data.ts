@@ -3,9 +3,10 @@ import { unstable_cache } from 'next/cache';
 import {
   UserField,
   UsersTableType,
-  TransactionForm,
-  TransactionsTable,
-  LatestTransactionRaw,
+  Transaction,
+  TransactionInput,
+  TransactionsTableType,
+  LatestTransaction,
   Movie,
   MovieInput,
   MovieField,
@@ -35,18 +36,14 @@ export async function getRevenue() {
 
 export async function getLatestTransactions() {
   try {
-    const data = await sql<LatestTransactionRaw[]>`
+    const data = await sql<LatestTransaction[]>`
       SELECT transactions.amount, users.name, users.image_url, users.email, transactions.id
       FROM transactions
       JOIN users ON transactions.user_id = users.id
       ORDER BY transactions.date DESC
       LIMIT 5`;
 
-    const latestTransactions = data.map((transaction) => ({
-      ...transaction,
-      amount: formatCurrency(transaction.amount),
-    }));
-    return latestTransactions;
+    return data;
   } catch (error) {
     console.error('Database Error:', error);
     throw new Error('Failed to fetch the latest transactions.');
@@ -91,14 +88,15 @@ export async function getCardData() {
 }
 
 const ITEMS_PER_PAGE = 6;
-export async function getFilteredTransactions(
-  query: string,
-  currentPage: number,
+export async function getTransactions(
+  query: string = '',
+  currentPage: number | null = null,
 ) {
-  const offset = (currentPage - 1) * ITEMS_PER_PAGE;
+  const limit = currentPage === null ? null : ITEMS_PER_PAGE;
+  const offset = currentPage === null ? 0 : (currentPage - 1) * ITEMS_PER_PAGE;
 
   try {
-    const transactions = await sql<TransactionsTable[]>`
+    const transactions = await sql<TransactionsTableType[]>`
       SELECT
         transactions.id,
         transactions.user_id,
@@ -122,8 +120,8 @@ export async function getFilteredTransactions(
         transactions.amount::text ILIKE ${`%${query}%`} OR
         transactions.date::text ILIKE ${`%${query}%`} OR
         transactions.status ILIKE ${`%${query}%`}
-      ORDER BY transactions.date DESC
-      LIMIT ${ITEMS_PER_PAGE} OFFSET ${offset}
+      ORDER BY transactions.date DESC, transactions.id ASC
+      LIMIT ${limit} OFFSET ${offset}
     `;
 
     return transactions;
@@ -160,12 +158,14 @@ export async function getTransactionsPages(query: string) {
 
 export async function getTransaction(id: string) {
   try {
-    const data = await sql<TransactionForm[]>`
+    const data = await sql<Transaction[]>`
       SELECT
         transactions.id,
         transactions.user_id,
         transactions.movie_id,
         transactions.type,
+        transactions.amount,
+        transactions.date,
         transactions.status
       FROM transactions
       WHERE transactions.id = ${id};
@@ -175,6 +175,86 @@ export async function getTransaction(id: string) {
   } catch (error) {
     console.error('Database Error:', error);
     throw new Error('Failed to fetch transaction.');
+  }
+}
+
+export async function createTransaction(transaction: TransactionInput) {
+  const transactions = await sql<Transaction[]>`
+    INSERT INTO transactions (user_id, movie_id, type, amount, status, date)
+    VALUES (
+      ${transaction.user_id},
+      ${transaction.movie_id},
+      ${transaction.type},
+      ${transaction.amount},
+      ${transaction.status},
+      ${transaction.date}
+    )
+    RETURNING *
+  `;
+
+  return transactions[0];
+}
+
+export async function updateTransaction(
+  id: string,
+  transaction: Omit<TransactionInput, 'date'>,
+) {
+  const transactions = await sql<Transaction[]>`
+    UPDATE transactions
+    SET
+      user_id = ${transaction.user_id},
+      movie_id = ${transaction.movie_id},
+      type = ${transaction.type},
+      amount = ${transaction.amount},
+      status = ${transaction.status}
+    WHERE id = ${id}
+    RETURNING *
+  `;
+
+  return transactions[0];
+}
+
+export async function deleteTransaction(id: string) {
+  const transactions = await sql<{ id: string }[]>`
+    DELETE FROM transactions
+    WHERE id = ${id}
+    RETURNING id
+  `;
+
+  return Boolean(transactions[0]);
+}
+
+export async function getUsers(
+  query: string = '',
+  currentPage: number | null = null,
+) {
+  const limit = currentPage === null ? null : ITEMS_PER_PAGE;
+  const offset = currentPage === null ? 0 : (currentPage - 1) * ITEMS_PER_PAGE;
+
+  try {
+    const data = await sql<UsersTableType[]>`
+      SELECT
+        users.id,
+        users.name,
+        users.email,
+        users.image_url,
+        COUNT(transactions.id) AS total_transactions,
+        COALESCE(SUM(CASE WHEN transactions.status = 'pending' THEN transactions.amount ELSE 0 END), 0) AS total_pending,
+        COALESCE(SUM(CASE WHEN transactions.status = 'paid' THEN transactions.amount ELSE 0 END), 0) AS total_paid
+      FROM users
+      LEFT JOIN transactions ON users.id = transactions.user_id
+      WHERE
+        users.name ILIKE ${`%${query}%`} OR
+        users.email ILIKE ${`%${query}%`}
+      GROUP BY users.id, users.name, users.email, users.image_url
+      ORDER BY users.name ASC, users.id ASC
+      LIMIT ${limit} OFFSET ${offset}
+    `;
+
+    return data;
+  } catch (err) {
+    console.error('Database Error:', err);
+    throw new Error('Failed to fetch user table.');
   }
 }
 
@@ -195,43 +275,14 @@ export async function getUserSummaries() {
   }
 }
 
-export async function getFilteredUsers(query: string) {
-  try {
-    const data = await sql<UsersTableType[]>`
-      SELECT
-        users.id,
-        users.name,
-        users.email,
-        users.image_url,
-        COUNT(transactions.id) AS total_transactions,
-        COALESCE(SUM(CASE WHEN transactions.status = 'pending' THEN transactions.amount ELSE 0 END), 0) AS total_pending,
-        COALESCE(SUM(CASE WHEN transactions.status = 'paid' THEN transactions.amount ELSE 0 END), 0) AS total_paid
-      FROM users
-      LEFT JOIN transactions ON users.id = transactions.user_id
-      WHERE
-        users.name ILIKE ${`%${query}%`} OR
-        users.email ILIKE ${`%${query}%`}
-      GROUP BY users.id, users.name, users.email, users.image_url
-      ORDER BY users.name ASC
-    `;
-
-    const users = data.map((user) => ({
-      ...user,
-      total_pending: formatCurrency(user.total_pending),
-      total_paid: formatCurrency(user.total_paid),
-    }));
-
-    return users;
-  } catch (err) {
-    console.error('Database Error:', err);
-    throw new Error('Failed to fetch user table.');
-  }
-}
-
-export async function getFilteredMovies(query: string = "", currentPage: number = 1) {
+export async function getMovies(
+  query: string = '',
+  currentPage: number | null = null,
+) {
   // console.log('Fetching filtered movies with query:', query, 'and currentPage:', currentPage, new Date().toISOString());
   // await new Promise((resolve) => setTimeout(resolve, 4000)); // Simulate a 2-second delay
-  const offset = (currentPage - 1) * ITEMS_PER_PAGE;
+  const limit = currentPage === null ? null : ITEMS_PER_PAGE;
+  const offset = currentPage === null ? 0 : (currentPage - 1) * ITEMS_PER_PAGE;
 
   try {
     const movies = await sql<Movie[]>`
@@ -254,8 +305,8 @@ export async function getFilteredMovies(query: string = "", currentPage: number 
         release_year::text ILIKE ${`%${query}%`} OR
         rating ILIKE ${`%${query}%`} OR
         status ILIKE ${`%${query}%`}
-      ORDER BY title ASC
-      LIMIT ${ITEMS_PER_PAGE} OFFSET ${offset}
+      ORDER BY title ASC, id ASC
+      LIMIT ${limit} OFFSET ${offset}
     `;
     // console.log('Fetched filtered movies:', movies.length, new Date().toISOString());
     return movies;
@@ -263,6 +314,11 @@ export async function getFilteredMovies(query: string = "", currentPage: number 
     console.error('Database Error:', error);
     throw new Error('Failed to fetch movies.');
   }
+}
+
+// Keep pagination defaults for live-codings until they are migrated.
+export async function getFilteredMovies(query: string = '', currentPage: number = 1) {
+  return getMovies(query, currentPage);
 }
 
 export async function getMovieSummaries() {
@@ -312,26 +368,6 @@ export const getMoviesPages = unstable_cache(
 );
 
 // export const getMoviesPages = getMoviesPagesUncached;
-
-export async function getMovies() {
-  const movies = await sql<Movie[]>`
-    SELECT
-      id,
-      title,
-      director,
-      genre,
-      release_year,
-      rating,
-      duration_minutes,
-      purchase_price,
-      rental_price,
-      status
-    FROM movies
-    ORDER BY title ASC
-  `;
-
-  return movies;
-}
 
 export async function getMovie(id: string) {
   try {

@@ -6,7 +6,7 @@ import * as model from '@/model/data';
 import {
   type MovieFormErrors,
   MovieInputSchema,
-} from '@/model/validation';
+} from '@/model/definitions';
 
 type CreateMovieState = {
   errors: MovieFormErrors;

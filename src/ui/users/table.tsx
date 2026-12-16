@@ -2,12 +2,13 @@ import styles from './table.module.css';
 import Image from 'next/image';
 import { lusitana } from '@/ui/fonts';
 import Search from '@/ui/search';
-import { FormattedUsersTable } from '@/model/definitions';
+import { UsersTableType } from '@/model/definitions';
+import { formatCurrency } from '@/lib/utils';
 
 export default async function UsersTable({
   users,
 }: {
-  users: FormattedUsersTable[];
+  users: UsersTableType[];
 }) {
   return (
     <div className={styles.page}>
@@ -47,11 +48,11 @@ export default async function UsersTable({
                     <div className={styles.mobileDetails}>
                       <div className={styles.mobileMetadata}>
                         <p className={styles.metadataLabel}>Pending</p>
-                        <p className={styles.metadataValue}>{user.total_pending}</p>
+                        <p className={styles.metadataValue}>{formatCurrency(user.total_pending)}</p>
                       </div>
                       <div className={styles.mobileMetadata}>
                         <p className={styles.metadataLabel}>Paid</p>
-                        <p className={styles.metadataValue}>{user.total_paid}</p>
+                        <p className={styles.metadataValue}>{formatCurrency(user.total_paid)}</p>
                       </div>
                     </div>
                     <div className={styles.mobileTransactions}>
@@ -103,10 +104,10 @@ export default async function UsersTable({
                         {user.total_transactions}
                       </td>
                       <td className={styles.cell}>
-                        {user.total_pending}
+                        {formatCurrency(user.total_pending)}
                       </td>
                       <td className={styles.paidCell}>
-                        {user.total_paid}
+                        {formatCurrency(user.total_paid)}
                       </td>
                     </tr>
                   ))}

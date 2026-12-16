@@ -1,7 +1,7 @@
 'use client';
 
 import { updateMovie } from '@/lib/actions';
-import { validateMovie, type MovieFormErrors } from '@/model/validation';
+import { MovieInputSchema, type MovieFormErrors } from '@/model/definitions';
 import type { Movie } from '@/model/definitions';
 import { Button } from '@/ui/button';
 import {
@@ -39,11 +39,11 @@ export default function EditMovieForm({ movie }: { movie: Movie }) {
       rental_price: Math.round(Number(formData.get('rental_price')) * 100),
       status: formData.get('status')  // Returns null when no option is selected
     };
-    const validationResult = validateMovie(movieData);
+    const result = MovieInputSchema.safeParse(movieData);
 
-    if (!validationResult.success) {
-      setFieldErrors(validationResult.fieldErrors);
-      setErrorMessage(validationResult.message);
+    if (!result.success) {
+      setFieldErrors(result.error.flatten().fieldErrors);
+      setErrorMessage('Please fix the field errors.');
       return;
     }
 

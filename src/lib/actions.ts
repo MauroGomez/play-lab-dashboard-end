@@ -1,39 +1,21 @@
 'use server';
 
-import { z } from 'zod';
-import { sql } from '@/lib/db';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { signIn } from '@/auth';
 import { AuthError } from 'next-auth';
-import { MovieFormErrors, validateMovie } from '@/model/validation';
+import {
+  type MovieFormErrors,
+  MovieInputSchema,
+  type TransactionFormErrors,
+  TransactionFormSchema,
+} from '@/model/definitions';
 import * as model from '@/model/data';
 import { can } from '@/lib/authorization';
 
 
-const FormSchema = z.object({
-  id: z.string(),
-  userId: z.string().min(1, { message: 'Please select a user.' }),
-  movieId: z.string().min(1, { message: 'Please select a movie.' }),
-  type: z.enum(['rental', 'purchase'], {
-    invalid_type_error: 'Please select a transaction type.',
-  }),
-  status: z.enum(['pending', 'paid'], {
-    invalid_type_error: 'Please select a transaction status.',
-  }),
-  date: z.string(),
-});
-
-const CreateTransaction = FormSchema.omit({ id: true, date: true });
-const UpdateTransaction = FormSchema.omit({ date: true, id: true });
-
 export type State = {
-  errors?: {
-    userId?: string[];
-    movieId?: string[];
-    type?: string[];
-    status?: string[];
-  };
+  errors?: TransactionFormErrors;
   message?: string | null;
 };
 
@@ -43,9 +25,9 @@ export async function createTransaction(prevState: State, formData: FormData) {
   }
 
   // Validate form fields using Zod
-  const validatedFields = CreateTransaction.safeParse({
-    userId: formData.get('userId'),
-    movieId: formData.get('movieId'),
+  const validatedFields = TransactionFormSchema.safeParse({
+    user_id: formData.get('user_id'),
+    movie_id: formData.get('movie_id'),
     type: formData.get('type'),
     status: formData.get('status'),
   });
@@ -58,29 +40,23 @@ export async function createTransaction(prevState: State, formData: FormData) {
     };
   }
 
-  const { userId, movieId, type, status } = validatedFields.data;
+  const { movie_id, type } = validatedFields.data;
   const date = new Date().toISOString().split('T')[0];
 
   try {
-    const movies = await sql<{ purchase_price: number; rental_price: number }[]>`
-      SELECT purchase_price, rental_price
-      FROM movies
-      WHERE id = ${movieId}
-    `;
-
-    const movie = movies[0];
+    const movie = await model.getMovie(movie_id);
 
     if (!movie) {
       return { message: 'Movie not found. Failed to Create Transaction.' };
     }
 
-    const amount =
-      type === 'purchase' ? movie.purchase_price : movie.rental_price;
+    const amount = type === 'purchase' ? movie.purchase_price : movie.rental_price;
 
-    await sql`
-      INSERT INTO transactions (user_id, movie_id, type, amount, status, date)
-      VALUES (${userId}, ${movieId}, ${type}, ${amount}, ${status}, ${date})
-    `;
+    await model.createTransaction({
+      ...validatedFields.data,
+      amount,
+      date,
+    });
   } catch (error) {
     return {
       message: 'Database Error: Failed to Create Transaction.',
@@ -100,9 +76,9 @@ export async function updateTransaction(
     return { message: 'Unauthorized: you cannot update transactions.' };
   }
 
-  const validatedFields = UpdateTransaction.safeParse({
-    userId: formData.get('userId'),
-    movieId: formData.get('movieId'),
+  const validatedFields = TransactionFormSchema.safeParse({
+    user_id: formData.get('user_id'),
+    movie_id: formData.get('movie_id'),
     type: formData.get('type'),
     status: formData.get('status'),
   });
@@ -114,16 +90,10 @@ export async function updateTransaction(
     };
   }
 
-  const { userId, movieId, type, status } = validatedFields.data;
+  const { movie_id, type } = validatedFields.data;
 
   try {
-    const movies = await sql<{ purchase_price: number; rental_price: number }[]>`
-      SELECT purchase_price, rental_price
-      FROM movies
-      WHERE id = ${movieId}
-    `;
-
-    const movie = movies[0];
+    const movie = await model.getMovie(movie_id);
 
     if (!movie) {
       return { message: 'Movie not found. Failed to Update Transaction.' };
@@ -132,16 +102,10 @@ export async function updateTransaction(
     const amount =
       type === 'purchase' ? movie.purchase_price : movie.rental_price;
 
-    await sql`
-      UPDATE transactions
-      SET
-        user_id = ${userId},
-        movie_id = ${movieId},
-        type = ${type},
-        amount = ${amount},
-        status = ${status}
-      WHERE id = ${id}
-    `;
+    await model.updateTransaction(id, {
+      ...validatedFields.data,
+      amount,
+    });
   } catch (error) {
     return { message: 'Database Error: Failed to Update Transaction.' };
   }
@@ -154,7 +118,7 @@ export async function deleteTransaction(id: string) {
   if (!(await can('transactions:delete'))) {
     throw new Error('Unauthorized: you cannot delete transactions.');
   }
-  await sql`DELETE FROM transactions WHERE id = ${id}`;
+  await model.deleteTransaction(id);
   revalidatePath('/dashboard/transactions');
 }
 
@@ -175,18 +139,18 @@ export async function createMovie(
     };
   }
 
-  const validationResult = validateMovie(movieData);
+  const result = MovieInputSchema.safeParse(movieData);
 
-  if (!validationResult.success) {
+  if (!result.success) {
     return {
       success: false,
-      errors: validationResult.fieldErrors,
-      message: validationResult.message,
+      errors: result.error.flatten().fieldErrors,
+      message: 'Please fix the field errors.',
     };
   }
 
   try {
-    await model.createMovie(validationResult.data);
+    await model.createMovie(result.data);
   } catch (error) {
     return {
       success: false,
@@ -221,18 +185,18 @@ export async function updateMovie(
     };
   }
 
-  const validationResult = validateMovie(movieData);
+  const result = MovieInputSchema.safeParse(movieData);
 
-  if (!validationResult.success) {
+  if (!result.success) {
     return {
       success: false,
-      errors: validationResult.fieldErrors,
-      message: validationResult.message,
+      errors: result.error.flatten().fieldErrors,
+      message: 'Please fix the field errors.',
     };
   }
 
   try {
-    await model.updateMovie(id, validationResult.data);
+    await model.updateMovie(id, result.data);
   } catch (error) {
     return {
       success: false,

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createMovie } from '@/model/data';
-import { MovieInputSchema } from '@/model/validation';
+import { MovieInputSchema } from '@/model/definitions';
 
 export async function POST(request: Request) {
   let body: unknown;

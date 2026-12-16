@@ -1,9 +1,9 @@
 import 'server-only';
 import { sql } from '@/lib/db';
-import type { TransactionsTable, Movie } from '@/model/definitions';
+import type { TransactionsTableType, Movie } from '@/model/definitions';
 
 export type MovieDetails = Pick<Movie, 'director' | 'release_year' | 'duration_minutes' | 'genre'>;
-export type TransactionWithMovieDetails = TransactionsTable & MovieDetails;
+export type TransactionWithMovieDetails = TransactionsTableType & MovieDetails;
 
 const ITEMS_PER_PAGE = 6;
 

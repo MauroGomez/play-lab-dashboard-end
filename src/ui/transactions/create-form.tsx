@@ -35,7 +35,7 @@ export default function Form({
           <div className={styles.inputWrapper}>
             <select
               id="user"
-              name="userId"
+              name="user_id"
               className={styles.select}
               defaultValue=""
               aria-describedby="user-error"
@@ -53,8 +53,8 @@ export default function Form({
           </div>
 
           <div id="user-error" aria-live="polite" aria-atomic="true">
-            {state.errors?.userId &&
-              state.errors.userId.map((error: string) => (
+            {state.errors?.user_id &&
+              state.errors.user_id.map((error: string) => (
                 <p className={styles.error} key={error}>
                   {error}
                 </p>
@@ -70,7 +70,7 @@ export default function Form({
           <div className={styles.inputWrapper}>
             <select
               id="movie"
-              name="movieId"
+              name="movie_id"
               className={styles.select}
               defaultValue=""
               aria-describedby="movie-error"
@@ -88,8 +88,8 @@ export default function Form({
           </div>
 
           <div id="movie-error" aria-live="polite" aria-atomic="true">
-            {state.errors?.movieId &&
-              state.errors.movieId.map((error: string) => (
+            {state.errors?.movie_id &&
+              state.errors.movie_id.map((error: string) => (
                 <p className={styles.error} key={error}>
                   {error}
                 </p>

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
 import { getLatestTransactions } from '@/model/data';
+import { formatCurrency } from '@/lib/utils';
 import styles from './latest-transactions.module.css';
 
 export default async function LatestTransactions() {
@@ -26,7 +27,7 @@ export default async function LatestTransactions() {
                   <p className={styles.email}>{transaction.email}</p>
                 </div>
               </div>
-              <p className={styles.amount}>{transaction.amount}</p>
+              <p className={styles.amount}>{formatCurrency(transaction.amount)}</p>
             </li>
           ))}
         </ul>

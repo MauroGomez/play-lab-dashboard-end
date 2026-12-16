@@ -1,4 +1,4 @@
-import { getFilteredUsers } from '@/model/data';
+import { getUsers } from '@/model/data';
 import UsersTable from '@/ui/users/table';
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
@@ -19,7 +19,7 @@ export default async function Page(props: {
   const searchParams = await props.searchParams;
   const query = searchParams?.query || '';
 
-  const users = await getFilteredUsers(query);
+  const users = await getUsers(query);
 
   return (
     <main>

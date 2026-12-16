@@ -6,7 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { signIn } from '@/auth';
 import { AuthError } from 'next-auth';
-import { MovieFormErrors, validateMovie } from '@/model/validation';
+import { MovieFormErrors, validateMovie } from '@/model/definitions';
 import * as model from '@/model/data';
 
 

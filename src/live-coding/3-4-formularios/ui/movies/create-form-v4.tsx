@@ -1,5 +1,5 @@
 'use client';
-import { type MovieFormErrors, MovieInputSchema } from '@/model/validation';
+import { type MovieFormErrors, MovieInputSchema } from '@/model/definitions';
 import { Button } from '@/ui/button';
 import {
   BanknotesIcon,

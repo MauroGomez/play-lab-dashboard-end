@@ -1,10 +1,67 @@
 // This file contains type definitions for your data.
 // It describes the shape of the data, and what data type each property should accept.
-// For simplicity of teaching, we're manually defining these types.
-// However, these types are generated automatically if you're using an ORM such as Prisma.
 
-import z from "zod";
-import { MovieInputSchema, MovieSchema } from "./validation";
+import { z } from 'zod';
+
+export const MovieSchema = z.object({
+  id: z.string(),
+  title: z.string().nonempty({ message: 'Please enter a title.' }),
+  director: z.string().nonempty({ message: 'Please enter a director.' }),
+  genre: z.string().nonempty({ message: 'Please enter a genre.' }),
+  release_year: z
+    .number()
+    .int()
+    .min(1888, { message: 'Please enter a valid release year.' }),
+  rating: z.string().nonempty({ message: 'Please enter a rating.' }),
+  duration_minutes: z
+    .number()
+    .int()
+    .gt(0, { message: 'Please enter a duration greater than 0.' }),
+  purchase_price: z
+    .number()
+    .int()
+    .gt(0, { message: 'Please enter a purchase price greater than 0.' }),
+  rental_price: z
+    .number()
+    .int()
+    .gt(0, { message: 'Please enter a rental price greater than 0.' }),
+  status: z.enum(['available', 'draft', 'archived'], {
+    invalid_type_error: 'Please select a movie status.',  // contemplates null, and other types
+  }),
+});
+
+export const MovieInputSchema = MovieSchema.omit({ id: true });
+
+export type MovieFormErrors =
+  z.inferFlattenedErrors<typeof MovieInputSchema>['fieldErrors'];
+
+type ValidateMovieResult =
+    {
+      success: true;
+      data: MovieInput;
+    }
+  | {
+      success: false;
+      fieldErrors: MovieFormErrors;
+      message: string;
+    };
+
+export function validateMovie(input: unknown): ValidateMovieResult {
+  const result = MovieInputSchema.safeParse(input);
+
+  if (!result.success) {
+    return {
+      success: false,
+      fieldErrors: result.error.flatten().fieldErrors,
+      message: 'Please fix the field errors.',
+    };
+  }
+
+  return {
+    success: true,
+    data: result.data,
+  };
+}
 
 export type Role = 'admin' | 'editor' | 'viewer';
 
@@ -23,68 +80,10 @@ export type User = {
   image_url: string;
 };
 
-export type Transaction = {
-  id: string;
-  user_id: string;
-  movie_id: string;
-  type: 'rental' | 'purchase';
-  amount: number;
-  date: string;
-  // In TypeScript, this is called a string union type.
-  // It means that the "status" property can only be one of the two strings: 'pending' or 'paid'.
-  status: 'pending' | 'paid';
-};
-
-export type Revenue = {
-  month: string;
-  revenue: number;
-};
-
-export type LatestTransaction = {
-  id: string;
-  name: string;
-  image_url: string;
-  email: string;
-  amount: string;
-};
-
-// The database returns a number for amount, but we later format it to a string with the formatCurrency function
-export type LatestTransactionRaw = Omit<LatestTransaction, 'amount'> & {
-  amount: number;
-};
-
-export type TransactionsTable = {
-  id: string;
-  user_id: string;
-  movie_id: string;
-  name: string;
-  email: string;
-  image_url: string;
-  movie_title: string;
-  type: 'rental' | 'purchase';
-  date: string;
-  amount: number;
-  status: 'pending' | 'paid';
-};
-
-export type UsersTableType = {
-  id: string;
-  name: string;
-  email: string;
-  image_url: string;
+export type UsersTableType = User & {
   total_transactions: number;
   total_pending: number;
   total_paid: number;
-};
-
-export type FormattedUsersTable = {
-  id: string;
-  name: string;
-  email: string;
-  image_url: string;
-  total_transactions: number;
-  total_pending: string;
-  total_paid: string;
 };
 
 export type UserField = {
@@ -92,13 +91,39 @@ export type UserField = {
   name: string;
 };
 
-export type TransactionForm = {
-  id: string;
-  user_id: string;
-  movie_id: string;
-  type: 'rental' | 'purchase';
-  status: 'pending' | 'paid';
+export const TransactionSchema = z.object({
+  id: z.string(),
+  user_id: z.string().min(1, { message: 'Please select a user.' }),
+  movie_id: z.string().min(1, { message: 'Please select a movie.' }),
+  type: z.enum(['rental', 'purchase'], {
+    invalid_type_error: 'Please select a transaction type.',
+  }),
+  status: z.enum(['pending', 'paid'], {
+    invalid_type_error: 'Please select a transaction status.',
+  }),
+  amount: z.number().int().gt(0),
+  date: z.string(),
+});
+
+export const TransactionFormSchema = TransactionSchema.omit({
+  id: true,
+  date: true,
+  amount: true,
+});
+
+export type TransactionFormErrors =
+  z.inferFlattenedErrors<typeof TransactionFormSchema>['fieldErrors'];
+
+export type Transaction = z.infer<typeof TransactionSchema>;
+
+export type TransactionsTableType = Transaction & {
+  name: string;
+  email: string;
+  image_url: string;
+  movie_title: string;
 };
+
+export type TransactionInput = Omit<Transaction, 'id'>;
 
 export type MovieStatus = 'available' | 'draft' | 'archived';
 
@@ -111,4 +136,17 @@ export type MovieField = {
   title: string;
   purchase_price: number;
   rental_price: number;
+};
+
+export type Revenue = {
+  month: string;
+  revenue: number;
+};
+
+export type LatestTransaction = {
+  id: string;
+  name: string;
+  image_url: string;
+  email: string;
+  amount: number;
 };
