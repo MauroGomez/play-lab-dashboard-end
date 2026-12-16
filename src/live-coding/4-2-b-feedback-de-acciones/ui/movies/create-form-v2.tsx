@@ -45,10 +45,6 @@ export default function CreateMovieForm() {
       setFieldErrors(validationResult.error.flatten().fieldErrors);
       setErrorMessage('Please fix the field errors.');
       return;
-    } else {
-      toast.success('Movie created successfully!');
-      router.push('/dashboard/movies');
-      router.refresh();
     }
 
     setFieldErrors({});
@@ -61,6 +57,10 @@ export default function CreateMovieForm() {
       if (!result.success) {
         setFieldErrors(result.errors ?? {});
         setErrorMessage(result.message ?? 'Failed to save movie.');
+      } else {
+        toast.success('Movie created successfully!');
+        router.push('/dashboard/movies');
+        router.refresh();
       }
     } finally {
       setIsCreating(false);

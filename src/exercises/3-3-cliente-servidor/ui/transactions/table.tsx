@@ -1,5 +1,5 @@
 import styles from './table.module.css';
-import { getFilteredTransactions } from '../../model/data';
+import { getTransactions } from '../../model/data';
 import TableRow from './table-row';
 import { can } from '@/lib/authorization';
 
@@ -12,7 +12,7 @@ export default async function TransactionsTable({
 }) {
   const canUpdate = await can('transactions:update');
   const canDelete = await can('transactions:delete');
-  const transactions = await getFilteredTransactions(query, currentPage);
+  const transactions = await getTransactions(query, currentPage);
 
   return (
     <div className={styles.root}>

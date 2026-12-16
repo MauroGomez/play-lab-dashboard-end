@@ -2,7 +2,7 @@ import { createTransaction, getTransactions, RelatedResourceNotFound } from '@/e
 import type { TransactionInput } from '@/exercises/3-2-api-endpoints/model/definitions';
 
 export async function GET(request: Request) {
-  const query = new URL(request.url).searchParams.get('query');
+  const query = new URL(request.url).searchParams.get('query') ?? '';
   try {
     return Response.json(await getTransactions(query));
   } catch (error) {

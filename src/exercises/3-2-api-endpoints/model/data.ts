@@ -1,7 +1,7 @@
 import { sql } from '@/lib/db';
 import type { Movie, MovieInput, Transaction, TransactionInput } from './definitions';
 
-export async function getMovies(query: string | null = null) {
+export async function getMovies(query: string = '') {
   const movies = await sql<Movie[]>`
     SELECT
       id,
@@ -15,7 +15,7 @@ export async function getMovies(query: string | null = null) {
       rental_price,
       status
     FROM movies
-    WHERE title ILIKE ${`%${query ?? ''}%`}
+    WHERE title ILIKE ${`%${query}%`}
     ORDER BY title ASC
   `;
 
@@ -124,14 +124,14 @@ export async function deleteMovie(id: string) {
 
 export class RelatedResourceNotFound extends Error {}
 
-export async function getTransactions(query: string | null = null) {
+export async function getTransactions(query: string = '') {
   return sql<Transaction[]>`
     SELECT transactions.*
     FROM transactions
     JOIN users ON users.id = transactions.user_id
     JOIN movies ON movies.id = transactions.movie_id
-    WHERE users.name ILIKE ${`%${query ?? ''}%`}
-       OR movies.title ILIKE ${`%${query ?? ''}%`}
+    WHERE users.name ILIKE ${`%${query}%`}
+       OR movies.title ILIKE ${`%${query}%`}
     ORDER BY transactions.date DESC, transactions.id
   `;
 }
@@ -147,11 +147,9 @@ async function getAmount(input: TransactionInput) {
   const users = await sql`SELECT id FROM users WHERE id = ${input.user_id}`;
   if (!users[0]) throw new RelatedResourceNotFound('User not found.');
 
-  const movies = await sql<{ purchase_price: number; rental_price: number }[]>`
-    SELECT purchase_price, rental_price FROM movies WHERE id = ${input.movie_id}
-  `;
-  if (!movies[0]) throw new RelatedResourceNotFound('Movie not found.');
-  return input.type === 'purchase' ? movies[0].purchase_price : movies[0].rental_price;
+  const movie = await getMovie(input.movie_id);
+  if (!movie) throw new RelatedResourceNotFound('Movie not found.');
+  return input.type === 'purchase' ? movie.purchase_price : movie.rental_price;
 }
 
 export async function createTransaction(input: TransactionInput) {

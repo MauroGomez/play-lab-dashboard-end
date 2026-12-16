@@ -45,12 +45,6 @@ export default function CreateMovieForm() {
       setFieldErrors(validationResult.error.flatten().fieldErrors);
       setErrorMessage('Please fix the field errors.');
       return;
-    } else {
-      setTimeout(() => {
-        toast.success('Movie created successfully!');
-      }, 500);  // Delay added so the toast is displayed after the navigation. This is to avoid the navigation to interrupt the screan reader's announcement of the toast message.
-      router.push('/dashboard/movies');
-      router.refresh();
     }
 
     setFieldErrors({});
@@ -63,6 +57,12 @@ export default function CreateMovieForm() {
       if (!result.success) {
         setFieldErrors(result.errors ?? {});
         setErrorMessage(result.message ?? 'Failed to save movie.');
+      } else {
+        setTimeout(() => {
+          toast.success('Movie created successfully!');
+        }, 500);  // Delay added so navigation does not interrupt the screen reader's announcement.
+        router.push('/dashboard/movies');
+        router.refresh();
       }
     } finally {
       setIsCreating(false);

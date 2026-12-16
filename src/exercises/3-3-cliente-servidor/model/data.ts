@@ -1,13 +1,10 @@
 import 'server-only';
 import { sql } from '@/lib/db';
-import type { TransactionsTableType, Movie } from '@/model/definitions';
-
-export type MovieDetails = Pick<Movie, 'director' | 'release_year' | 'duration_minutes' | 'genre'>;
-export type TransactionWithMovieDetails = TransactionsTableType & MovieDetails;
+import type { TransactionWithMovieDetails } from './definitions';
 
 const ITEMS_PER_PAGE = 6;
 
-export async function getFilteredTransactions(
+export async function getTransactions(
   query: string,
   currentPage: number,
 ) {

@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
-import type { TransactionWithMovieDetails } from '../../model/data';
+import type { TransactionWithMovieDetails } from '../../model/definitions';
 import Image from 'next/image';
 import { UpdateTransaction, DeleteTransaction } from '@/ui/transactions/buttons';
 import TransactionStatus from '@/ui/transactions/status';
