@@ -17,7 +17,7 @@ export default async function Page(props: {
   if (!(await can('users:read'))) redirect('/dashboard');
 
   const searchParams = await props.searchParams;
-  const query = searchParams?.query || '';
+  const query = searchParams?.query;
 
   const users = await getUsers(query);
 

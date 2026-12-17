@@ -277,12 +277,12 @@ export async function getUserSummaries() {
 
 export async function getMovies(
   query: string = '',
-  currentPage: number | null = null,
+  currentPage?: number,
 ) {
   // console.log('Fetching filtered movies with query:', query, 'and currentPage:', currentPage, new Date().toISOString());
   // await new Promise((resolve) => setTimeout(resolve, 4000)); // Simulate a 2-second delay
-  const limit = currentPage === null ? null : ITEMS_PER_PAGE;
-  const offset = currentPage === null ? 0 : (currentPage - 1) * ITEMS_PER_PAGE;
+  const limit = currentPage === undefined ? null : ITEMS_PER_PAGE;
+  const offset = currentPage === undefined ? 0 : (currentPage - 1) * ITEMS_PER_PAGE;
 
   try {
     const movies = await sql<Movie[]>`
@@ -335,7 +335,7 @@ export async function getMovieSummaries() {
   }
 }
 
-export async function getMoviesPagesUncached(query: string) {
+export async function getMoviesPagesUncached(query: string = '') {
   try {
     const data = await sql`
       SELECT COUNT(*)
