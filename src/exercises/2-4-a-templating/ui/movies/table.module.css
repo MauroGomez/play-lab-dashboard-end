@@ -167,19 +167,3 @@
   white-space: nowrap;
   padding: 0.75rem 0.75rem 0.75rem 1.5rem;
 }
-
-@media (max-width: 767px) {
-  .surface {
-    padding-top: 0.5rem;
-  }
-
-  .mobileList {
-    display: block;
-  }
-}
-
-@media (max-width: 639px) {
-  .titleHeader {
-    padding-left: 1rem;
-  }
-}

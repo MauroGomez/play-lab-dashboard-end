@@ -1,28 +1,28 @@
 .cards {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr 1fr 1fr;
 }
 
 .charts {
   display: grid;
   gap: 1.5rem;
   margin-top: 1.5rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
 }
 
 @media (max-width: 1023px) {
   .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .charts {
-    grid-template-columns: none;
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 639px) {
   .cards {
-    grid-template-columns: none;
+    grid-template-columns: 1fr;
   }
 }

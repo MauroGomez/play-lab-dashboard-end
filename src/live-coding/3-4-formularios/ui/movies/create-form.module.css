@@ -117,17 +117,3 @@
 .submitButton:hover {
   background: #0070f3;
 }
-
-@media (max-width: 767px) {
-  .container {
-    padding: 16px;
-  }
-
-  .gridTwoColumns {
-    grid-template-columns: none;
-  }
-
-  .gridThreeColumns {
-    grid-template-columns: none;
-  }
-}

@@ -10,19 +10,3 @@
   margin-top: 1.5rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
-@media (max-width: 1023px) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .charts {
-    grid-template-columns: none;
-  }
-}
-
-@media (max-width: 639px) {
-  .cards {
-    grid-template-columns: none;
-  }
-}

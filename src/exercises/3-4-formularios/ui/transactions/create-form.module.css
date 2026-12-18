@@ -208,9 +208,3 @@
 .submitButton:hover {
   background: #0070f3;
 }
-
-@media (max-width: 767px) {
-  .container {
-    padding: 1rem;
-  }
-}
