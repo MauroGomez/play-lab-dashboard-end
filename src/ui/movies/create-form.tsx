@@ -2,7 +2,7 @@
 
 import { createMovie } from '@/lib/actions';
 import { MovieInputSchema, type MovieFormErrors } from '@/model/definitions';
-import { Button } from '@/ui/button';
+import { SubmitButton } from '@/ui/buttons';
 import {
   BanknotesIcon,
   ClockIcon,
@@ -266,9 +266,9 @@ export default function CreateMovieForm() {
         <Link href="/dashboard/movies" className={styles.cancelButton}>
           Cancel
         </Link>
-        <Button type="submit" disabled={isCreating} aria-disabled={isCreating}>
+        <SubmitButton disabled={isCreating} aria-disabled={isCreating}>
           Create Movie
-        </Button>
+        </SubmitButton>
       </div>
     </form>
   );

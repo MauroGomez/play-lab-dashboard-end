@@ -1,6 +1,5 @@
 'use client';
 import { type MovieFormErrors, MovieInputSchema } from '@/model/definitions';
-import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
   ClockIcon,
@@ -231,9 +230,9 @@ export default function CreateMovieForm() {
         <Link href="/dashboard/movies" className={styles.cancelButton}>
           Cancel
         </Link>
-        <Button type="submit">
+        <button className={styles.submitButton} type="submit">
           Create Movie
-        </Button>
+        </button>
       </div>
     </form>
   );

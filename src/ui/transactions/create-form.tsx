@@ -10,7 +10,7 @@ import {
   ShoppingCartIcon,
   UserCircleIcon,
 } from '@heroicons/react/24/outline';
-import { Button } from '@/ui/button';
+import { SubmitButton } from '@/ui/buttons';
 import { createTransaction, State } from '@/lib/actions';
 import { useActionState } from 'react';
 
@@ -208,7 +208,7 @@ export default function Form({
         >
           Cancel
         </Link>
-        <Button type="submit">Create Transaction</Button>
+        <SubmitButton>Create Transaction</SubmitButton>
       </div>
     </form>
   );

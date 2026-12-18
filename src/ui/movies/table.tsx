@@ -1,5 +1,5 @@
+import { EditLink } from '@/ui/buttons';
 import { formatCurrency } from '@/lib/utils';
-import { UpdateMovie } from '@/ui/movies/buttons';
 import DeleteMovie from '@/ui/movies/delete-button';
 import MovieStatus from '@/ui/movies/status';
 import styles from './table.module.css';
@@ -44,7 +44,9 @@ export default async function MoviesTable({
                     </p>
                   </div>
                   <div className={styles.actions}>
-                    {canUpdate && <UpdateMovie id={movie.id} />}
+                    {canUpdate && (
+                      <EditLink href={`/dashboard/movies/${movie.id}/edit`} aria-label={`Edit ${movie.title}`} />
+                    )}
                     {canDelete && <DeleteMovie id={movie.id} title={movie.title} />}
                   </div>
                 </div>
@@ -102,7 +104,9 @@ export default async function MoviesTable({
                   </td>
                   <td className={styles.actionsCell}>
                     <div className={styles.tableActions}>
-                      {canUpdate && <UpdateMovie id={movie.id} />}
+                      {canUpdate && (
+                        <EditLink href={`/dashboard/movies/${movie.id}/edit`} aria-label={`Edit ${movie.title}`} />
+                      )}
                       {canDelete && <DeleteMovie id={movie.id} title={movie.title} />}
                     </div>
                   </td>

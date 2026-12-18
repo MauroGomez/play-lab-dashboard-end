@@ -1,10 +1,9 @@
 'use client';
 
-import { ArrowPathIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { DeleteButton } from '@/ui/buttons';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ConfirmationModal } from '@/ui/confirmation-modal';
-import styles from './delete-button.module.css';
 
 export default function DeleteMovieButton({ id }: { id: string }) {
     const router = useRouter();
@@ -38,18 +37,11 @@ export default function DeleteMovieButton({ id }: { id: string }) {
 
     return (
         <>
-            <button
-                type="button"
-                className={styles.button}
+            <DeleteButton
                 onClick={handleDeleteClick}
                 disabled={isDeleting}
-            >
-                {isDeleting ? (
-                    <ArrowPathIcon className={styles.spinner} />
-                ) : (
-                    <TrashIcon className={styles.icon} />
-                )}
-            </button>
+                inProgress={isDeleting}
+            />
 
             {isConfirmOpen && (
                 <ConfirmationModal

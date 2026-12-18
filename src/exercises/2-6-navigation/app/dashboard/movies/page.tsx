@@ -2,7 +2,8 @@ import { getMovies } from '@/model/data';
 import Header from '@/ui/header';
 import SearchForm from '@/ui/search-form';
 import MoviesTable from '@/ui/movies/table';
-import { CreateMovie } from '@/ui/movies/buttons';
+import Link from 'next/link';
+import { PlusIcon } from '@heroicons/react/24/outline';
 import styles from './page.module.css';
 
 export default async function MoviesPage({ searchParams }: {
@@ -16,7 +17,9 @@ export default async function MoviesPage({ searchParams }: {
       <Header title="Movies" />
       <div className={styles.toolbar}>
         <SearchForm query={query} placeholder="Search movies..." />
-        <CreateMovie />
+        <Link href="/dashboard/movies/create" className={styles.createLink}>
+          Create Movie <PlusIcon className={styles.controlIcon} />
+        </Link>
       </div>
       <MoviesTable movies={movies} />
     </div>

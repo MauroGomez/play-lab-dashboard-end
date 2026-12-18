@@ -1,6 +1,6 @@
 'use client';
 
-import styles from '@/ui/transactions/create-form.module.css';
+import styles from './create-form.module.css';
 import { TransactionFormSchema, type TransactionFormErrors } from '../../model/definitions';
 import type { UserField, MovieField } from '@/model/definitions';
 import Link from 'next/link';
@@ -11,7 +11,6 @@ import {
   ShoppingCartIcon,
   UserCircleIcon,
 } from '@heroicons/react/24/outline';
-import { Button } from '@/ui/button';
 import { createTransaction } from '../../lib/actions';
 import { useState, type FormEvent } from 'react';
 
@@ -231,7 +230,7 @@ export default function CreateTransactionForm({
         >
           Cancel
         </Link>
-        <Button type="submit">Create Transaction</Button>
+        <button className={styles.submitButton} type="submit">Create Transaction</button>
       </div>
     </form>
   );

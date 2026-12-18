@@ -10,7 +10,7 @@ import {
   UserCircleIcon,
 } from '@heroicons/react/24/outline';
 import Link from 'next/link';
-import { Button } from '@/ui/button';
+import { SubmitButton } from '@/ui/buttons';
 import { updateTransaction, State } from '@/lib/actions';
 import { useActionState } from 'react';
 
@@ -215,7 +215,7 @@ export default function EditTransactionForm({
         >
           Cancel
         </Link>
-        <Button type="submit">Edit Transaction</Button>
+        <SubmitButton>Edit Transaction</SubmitButton>
       </div>
     </form>
   );

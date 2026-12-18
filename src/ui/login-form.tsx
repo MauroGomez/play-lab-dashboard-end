@@ -8,7 +8,7 @@ import {
   ExclamationCircleIcon,
 } from '@heroicons/react/24/outline';
 import { ArrowRightIcon } from '@heroicons/react/20/solid';
-import { Button } from '@/ui/button';
+import { SubmitButton } from '@/ui/buttons';
 import { useActionState } from 'react';
 import { authenticate } from '@/lib/actions';
 import { useSearchParams } from 'next/navigation';
@@ -69,9 +69,9 @@ export default function LoginForm() {
           </div>
         </div>
         <input type="hidden" name="redirectTo" value={callbackUrl} />
-        <Button className={styles.submit} aria-disabled={isPending}>
+        <SubmitButton className={styles.submit} aria-disabled={isPending}>
           Log in <ArrowRightIcon className={styles.submitIcon} />
-        </Button>
+        </SubmitButton>
         <div
           className={styles.feedback}
           aria-live="polite"

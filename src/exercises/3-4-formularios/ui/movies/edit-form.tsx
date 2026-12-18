@@ -1,6 +1,5 @@
 'use client';
 import { type MovieFormErrors, MovieInputSchema } from '@/live-coding/3-4-formularios/model/definitions';
-import { Button } from '@/ui/button';
 import {
   BanknotesIcon,
   ClockIcon,
@@ -238,9 +237,9 @@ export default function EditMovieForm({ movie }: { movie: Movie }) {
         <Link href="/dashboard/movies" className={styles.cancelButton}>
           Cancel
         </Link>
-        <Button type="submit">
+        <button className={styles.submitButton} type="submit">
           Update Movie
-        </Button>
+        </button>
       </div>
     </form>
   );

@@ -58,3 +58,5 @@ que no está pedida en esta sección.
 - Probar identificadores inexistentes: el servidor debe devolver un error de campo sin crear la transacción.
 - Crear un alquiler y una compra: comprobar que el importe corresponde al precio actual de la película y que la fecha la genera el servidor. Los campos adicionales `amount` y `date` enviados por un cliente se descartan al validar el formulario.
 - Simular un error de persistencia: mostrar un mensaje y conservar el formulario. En éxito, comprobar la redirección al listado actualizado.
+
+En esta etapa los botones de envío se escriben como `<button type="submit">`, con estilos en el módulo CSS del formulario. No se presupone el componente `SubmitButton`, que se define en 4-1.

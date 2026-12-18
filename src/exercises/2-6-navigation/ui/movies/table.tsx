@@ -1,6 +1,7 @@
 import { Movie } from '@/model/definitions';
 import styles from './table.module.css';
-import { UpdateMovie } from './buttons';
+import Link from 'next/link';
+import { PencilIcon } from '@heroicons/react/24/outline';
 
 export default function MoviesTable({ movies }: { movies: Movie[] }) {
   return (
@@ -22,7 +23,9 @@ export default function MoviesTable({ movies }: { movies: Movie[] }) {
                   <td className={styles.cell}>{movie.release_year}</td>
                   <td className={styles.actionsCell}>
                     <div className={styles.tableActions}>
-                      <UpdateMovie id={movie.id} />
+                      <Link href={`/dashboard/movies/${movie.id}/edit`} className={styles.actionButton}>
+                        <PencilIcon className={styles.controlIcon} /> Edit
+                      </Link>
                       <button type="button" aria-label={`Delete ${movie.title}`}>Delete</button>
                     </div>
                   </td>

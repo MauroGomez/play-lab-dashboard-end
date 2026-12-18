@@ -36,3 +36,5 @@ flatten().fieldErrors agrupa los mensajes por campo. El texto general “Please 
 Las primeras versiones conservan router.push y router.refresh para seguir la guía. La invalidación y redirección de la última versión se realizan en el servidor. No queda ninguna demora artificial activa.
 
 `Plan.md` conserva las notas previas; esta secuencia sigue la organización actual de la guía.
+
+Los botones de envío usan `<button type="submit">` y estilos en el módulo CSS del formulario. El componente compartido `SubmitButton` se extrae recién en 4-1, al trabajar consistencia.

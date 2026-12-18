@@ -1,6 +1,6 @@
 import { Movie } from "@/model/definitions";
 import { lusitana } from "@/ui/fonts";
-import { CreateMovie } from "@/ui/movies/buttons";
+import { CreateLink } from '@/ui/buttons';
 import MoviesTable from "@/ui/movies/table";
 import Search from "@/ui/search";
 import styles from "./view.module.css";
@@ -14,7 +14,7 @@ export default function MoviesView({ movies, totalPages }: { movies: Movie[]; to
             </div>
             <div className={styles.toolbar}>
                 <Search placeholder="Search movies..." />
-                <CreateMovie />
+                <CreateLink href="/dashboard/movies/create">Create Movie</CreateLink>
             </div>
             <MoviesTable movies={movies} />
             <div className={styles.pagination}>

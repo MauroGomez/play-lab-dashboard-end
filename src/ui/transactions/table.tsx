@@ -1,6 +1,7 @@
+import { EditLink } from '@/ui/buttons';
+import DeleteTransactionButton from './delete-button';
 import styles from './table.module.css';
 import Image from 'next/image';
-import { UpdateTransaction, DeleteTransaction } from '@/ui/transactions/buttons';
 import TransactionStatus from '@/ui/transactions/status';
 import { formatDateToLocal, formatCurrency } from '@/lib/utils';
 import { getTransactions } from '@/model/data';
@@ -57,8 +58,10 @@ export default async function TransactionsTable({
                     <p>{formatDateToLocal(transaction.date)}</p>
                   </div>
                   <div className={styles.actions}>
-                    {canUpdate && <UpdateTransaction id={transaction.id} />}
-                    {canDelete && <DeleteTransaction id={transaction.id} />}
+                    {canUpdate &&
+                      <EditLink href={`/dashboard/transactions/${transaction.id}/edit`} aria-label={`Edit ${transaction.movie_title}`} />}
+                    {canDelete &&
+                      <DeleteTransactionButton id={transaction.id} title={transaction.movie_title} />}
                   </div>
                 </div>
               </div>
@@ -131,8 +134,12 @@ export default async function TransactionsTable({
                   </td>
                   <td className={styles.userCell}>
                     <div className={styles.tableActions}>
-                      {canUpdate && <UpdateTransaction id={transaction.id} />}
-                      {canDelete && <DeleteTransaction id={transaction.id} />}
+                      {canUpdate && (
+                        <EditLink href={`/dashboard/transactions/${transaction.id}/edit`} aria-label={`Edit ${transaction.movie_title}`} />
+                      )}
+                      {canDelete && (
+                        <DeleteTransactionButton id={transaction.id} title={transaction.movie_title} />
+                      )}
                     </div>
                   </td>
                 </tr>

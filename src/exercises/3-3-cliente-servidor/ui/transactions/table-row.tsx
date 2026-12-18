@@ -4,7 +4,9 @@ import { useId, useState } from 'react';
 import { ChevronDownIcon } from '@heroicons/react/24/outline';
 import type { TransactionWithMovieDetails } from '../../model/definitions';
 import Image from 'next/image';
-import { UpdateTransaction, DeleteTransaction } from '@/ui/transactions/buttons';
+import Link from 'next/link';
+import { PencilIcon } from '@heroicons/react/24/outline';
+import DeleteTransactionButton from './delete-button';
 import TransactionStatus from '@/ui/transactions/status';
 import { formatDateToLocal, formatCurrency } from '@/lib/utils';
 import tableStyles from './table.module.css';
@@ -84,8 +86,10 @@ export default function TableRow({
         </td>
         <td className={tableStyles.userCell}>
           <div className={tableStyles.tableActions}>
-            {canUpdate && <UpdateTransaction id={transaction.id} />}
-            {canDelete && <DeleteTransaction id={transaction.id} />}
+            {canUpdate && <Link href={`/dashboard/transactions/${transaction.id}/edit`} className={styles.actionButton}>
+              <PencilIcon className={styles.controlIcon} /> Edit
+            </Link>}
+            {canDelete && <DeleteTransactionButton id={transaction.id} />}
           </div>
         </td>
         <td className={tableStyles.cell}>{button}</td>

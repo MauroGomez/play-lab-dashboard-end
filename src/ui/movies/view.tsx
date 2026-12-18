@@ -1,4 +1,4 @@
-import { CreateMovie } from "@/ui/movies/buttons";
+import { CreateLink } from '@/ui/buttons';
 import Header from "../header";
 import MoviesTable from "@/ui/movies/table";
 import Search from "@/ui/search";
@@ -15,7 +15,7 @@ export default async function MoviesView({ query, currentPage, totalPages }: { q
             <Header title="Movies" />
             <div className={styles.toolbar}>
                 <Search placeholder="Search movies..." />
-                {canCreate && <CreateMovie />}
+                {canCreate && <CreateLink href="/dashboard/movies/create">Create Movie</CreateLink>}
             </div>
             <Suspense key={query + currentPage} fallback={<MoviesTableSkeleton/>}>
                 <MoviesTable query={query} currentPage={currentPage} />

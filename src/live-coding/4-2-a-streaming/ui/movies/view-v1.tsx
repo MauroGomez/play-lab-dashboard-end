@@ -1,5 +1,5 @@
 import { lusitana } from "@/ui/fonts";
-import { CreateMovie } from "@/ui/movies/buttons";
+import { CreateLink } from '@/ui/buttons';
 import MoviesTable from "@/ui/movies/table";
 import Search from "@/ui/search";
 import styles from "./view.module.css";
@@ -14,7 +14,7 @@ export default function MoviesView({ query, currentPage, totalPages }: { query: 
             </div>
             <div className={styles.toolbar}>
                 <Search placeholder="Search movies..." />
-                <CreateMovie />
+                <CreateLink href="/dashboard/movies/create">Create Movie</CreateLink>
             </div>
             <Suspense fallback={<div>Loading...</div>}>
                 <MoviesTable query={query} currentPage={currentPage} />
