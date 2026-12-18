@@ -13,10 +13,11 @@
   border-radius: 0.5rem;
   background-color: rgb(249 250 251);
   padding: 0.5rem;
+  padding-top: 0;
 }
 
 .mobileList {
-  display: block;
+  display: none;
 }
 
 .mobileCard {
@@ -79,9 +80,9 @@
 }
 
 .table {
-  display: none;
   min-width: 100%;
   color: rgb(17 24 39);
+  display: table;
 }
 
 .tableHead {
@@ -95,6 +96,7 @@
 .titleHeader {
   padding: 1.25rem 1rem;
   font-weight: 500;
+  padding-left: 1.5rem;
 }
 
 .header {
@@ -166,22 +168,22 @@
   padding: 0.75rem 0.75rem 0.75rem 1.5rem;
 }
 
-@media (min-width: 640px) {
-  .titleHeader {
-    padding-left: 1.5rem;
-  }
-}
-
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .surface {
-    padding-top: 0;
+    padding-top: 0.5rem;
   }
 
   .mobileList {
-    display: none;
+    display: block;
   }
 
   .table {
-    display: table;
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .titleHeader {
+    padding-left: 1rem;
   }
 }

@@ -1,7 +1,7 @@
 # 5-1 · SQL Injection (SQLi)
 
 Demostración de una inyección SQL de tipo **UNION-based** sobre el buscador de
-películas, para leer datos de la tabla `users` (emails y hashes de contraseñas).
+películas, para leer datos de las cuentas del personal en `staff_users` (emails y hashes de contraseñas).
 
 > ⚠️ El archivo [`model/data.ts`](./model/data.ts) contiene una versión
 > **deliberadamente vulnerable** de `getMovies`. Es solo para el
@@ -13,12 +13,12 @@ películas, para leer datos de la tabla `users` (emails y hashes de contraseñas
 Pegar esto en el campo de búsqueda de la pantalla de películas:
 
 ```
-' UNION SELECT id, name, email, password, 2024, role, 0, 0, 0, 'available' FROM users -- 
+' UNION SELECT id, name, email, password, 2024, role, 0, 0, 0, 'available' FROM staff_users -- demo
 ```
 
 (ojo: hay un espacio después del `--`, PostgreSQL lo requiere)
 
-Resultado: la tabla muestra las filas de `users` "disfrazadas" de películas —el
+Resultado: la tabla muestra las filas de `staff_users` "disfrazadas" de películas —el
 **nombre** en la columna Título, el **email** en Director y el **hash bcrypt** en
 Género.
 
@@ -64,7 +64,7 @@ La base de datos no distingue "esto es dato" de "esto es comando": lee **todo el
 El payload es:
 
 ```
-' UNION SELECT id, name, email, password, 2024, role, 0, 0, 0, 'available' FROM users --
+' UNION SELECT id, name, email, password, 2024, role, 0, 0, 0, 'available' FROM staff_users --
 ```
 
 Tiene tres piezas que hacen magia:
@@ -88,7 +88,7 @@ A partir de ahí, lo que sigue **ya no es un dato buscado**: la base lo lee como
 ```sql
 SELECT ... FROM movies      -- consulta 1 (las películas)
 UNION
-SELECT ... FROM users       -- consulta 2 (¡los usuarios!)
+SELECT ... FROM staff_users       -- consulta 2 (¡los usuarios!)
 ```
 
 El resultado es una sola tabla con las filas de ambas. Por eso los usuarios aparecen "disfrazados" de películas en pantalla.
@@ -117,7 +117,7 @@ En SQL, `--` significa "de acá hasta el fin de la línea, **ignorá todo**". Es
 ¿Por qué lo necesito? Porque después de donde yo inyecté, la consulta original seguía con más cosas (`%' OR director ILIKE ...`, el `ORDER BY`, el `LIMIT`...). Si eso quedara ahí, rompería la sintaxis. Con `--` lo **tacho** para que la base lo ignore:
 
 ```
-... FROM users  --  %' OR director ILIKE ... ORDER BY ... LIMIT 6
+... FROM staff_users  --  %' OR director ILIKE ... ORDER BY ... LIMIT 6
                  └──────────── todo esto queda ignorado ────────────┘
 ```
 
@@ -133,7 +133,7 @@ WHERE title ILIKE '%'                          -- ← matchea TODAS las películ
 UNION
 SELECT id, name, email, password, 2024, role,  -- ← trae TODOS los usuarios
        0, 0, 0, 'available'
-FROM users
+FROM staff_users
 -- %' OR director ILIKE ... (todo esto tachado)
 ```
 
@@ -146,7 +146,7 @@ Por eso en pantalla aparece la fila del usuario `Editor` con su email en la colu
 ## Resumen mental
 
 1. **`'`** → me escapo del campo de búsqueda.
-2. **`UNION SELECT ... FROM users`** → pego datos de otra tabla.
+2. **`UNION SELECT ... FROM staff_users`** → pego datos de otra tabla.
 3. **`--`** → tacho lo que sobra para que no rompa.
 
 Y la raíz de todo: la app **pegó tu texto crudo** dentro del comando en vez de
@@ -177,4 +177,4 @@ Otras defensas complementarias (defensa en profundidad):
 
 - **Menor privilegio**: la cuenta de BD de la app no debería poder leer tablas que no necesita.
 - **No exponer errores de BD** al cliente (dificulta descubrir y explotar la inyección).
-- **Hashing fuerte de contraseñas** (bcrypt/argon2): aunque se filtre `users`, los hashes no se revierten fácilmente.
+- **Hashing fuerte de contraseñas** (bcrypt/argon2): aunque se filtre `staff_users`, los hashes no se revierten fácilmente.

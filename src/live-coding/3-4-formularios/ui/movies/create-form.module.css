@@ -1,13 +1,19 @@
 .container {
   border-radius: 6px;
   background: #f9fafb;
-  padding: 16px;
+  padding: 24px;
 }
 
-.gridTwoColumns,
+.gridTwoColumns {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .gridThreeColumns {
   display: grid;
   gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .field {
@@ -93,20 +99,6 @@
   background: #e5e7eb;
 }
 
-@media (min-width: 768px) {
-  .container {
-    padding: 24px;
-  }
-
-  .gridTwoColumns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gridThreeColumns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .submitButton {
   display: inline-flex;
   min-height: 2.5rem;
@@ -124,4 +116,18 @@
 
 .submitButton:hover {
   background: #0070f3;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 16px;
+  }
+
+  .gridTwoColumns {
+    grid-template-columns: none;
+  }
+
+  .gridThreeColumns {
+    grid-template-columns: none;
+  }
 }

@@ -34,13 +34,7 @@
 }
 
 .createLabel {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .createLabel {
-    display: inline;
-  }
+  display: inline;
 }
 
 .action {
@@ -99,4 +93,10 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@media (max-width: 767px) {
+  .createLabel {
+    display: none;
+  }
 }

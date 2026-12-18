@@ -63,25 +63,23 @@
 }
 
 .previous {
-  margin-right: 0.5rem;
-}
-
-@media (min-width: 768px) {
-  .previous {
-    margin-right: 1rem;
-  }
+  margin-right: 1rem;
 }
 
 .next {
-  margin-left: 0.5rem;
-}
-
-@media (min-width: 768px) {
-  .next {
-    margin-left: 1rem;
-  }
+  margin-left: 1rem;
 }
 
 .icon {
   width: 1rem;
+}
+
+@media (max-width: 767px) {
+  .previous {
+    margin-right: 0.5rem;
+  }
+
+  .next {
+    margin-left: 0.5rem;
+  }
 }

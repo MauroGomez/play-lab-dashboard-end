@@ -3,14 +3,15 @@
   height: 48px;
   flex-grow: 1;
   align-items: center;
-  justify-content: center;
   gap: 8px;
   border-radius: 6px;
   background-color: #f9fafb;
-  padding: 12px;
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  padding: 8px 12px;
 }
 
 .link:hover,
@@ -24,17 +25,17 @@
 }
 
 .label {
-  display: none;
+  display: block;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .link {
-    flex: none;
-    justify-content: flex-start;
-    padding: 8px 12px;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 12px;
   }
 
   .label {
-    display: block;
+    display: none;
   }
 }

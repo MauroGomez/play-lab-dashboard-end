@@ -1,13 +1,7 @@
 .container {
   border-radius: 0.375rem;
   background-color: #f9fafb;
-  padding: 1rem;
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding: 1.5rem;
-  }
+  padding: 1.5rem;
 }
 
 .field {
@@ -194,4 +188,10 @@
 
 .pendingRadio:focus {
   box-shadow: 0 0 0 2px rgb(0 112 243 / 0.5);
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 1rem;
+  }
 }

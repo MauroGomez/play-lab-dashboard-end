@@ -95,24 +95,12 @@
   margin-top: 0px;
   display: grid;
   height: 410px;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: flex-end;
-  gap: 0.5rem;
   border-radius: 0.375rem;
   background-color: #ffffff;
   padding: 1rem;
-}
-
-@media (min-width: 640px) {
-  .chartGrid {
-    grid-template-columns: repeat(13, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) {
-  .chartGrid {
-    gap: 1rem;
-  }
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .footer {
@@ -217,31 +205,14 @@
 .cards {
   display: grid;
   gap: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .charts {
   margin-top: 1.5rem;
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 1.5rem;
-}
-
-@media (min-width: 1024px) {
-  .charts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .row {
@@ -465,27 +436,13 @@
   border-radius: 0.5rem;
   background-color: #f9fafb;
   padding: 0.5rem;
-}
-
-@media (min-width: 768px) {
-  .surface {
-    padding-top: 0px;
-  }
-  .mobileList {
-    display: none;
-  }
+  padding-top: 0px;
 }
 
 .table {
-  display: none;
   min-width: 100%;
   color: #111827;
-}
-
-@media (min-width: 768px) {
-  .table {
-    display: table;
-  }
+  display: table;
 }
 
 .tableHead {
@@ -497,17 +454,11 @@
 }
 
 .titleHeader {
-  padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
   font-weight: 500;
-}
-
-@media (min-width: 640px) {
-  .titleHeader {
-    padding-left: 1.5rem;
-  }
+  padding-left: 1.5rem;
 }
 
 .header {
@@ -522,14 +473,8 @@
   position: relative;
   padding-bottom: 1rem;
   padding-left: 0.75rem;
-  padding-right: 1.5rem;
   padding-top: 0.5rem;
-}
-
-@media (min-width: 640px) {
-  .actionsHeader {
-    padding-right: 1.5rem;
-  }
+  padding-right: 1.5rem;
 }
 
 .srOnly {
@@ -546,4 +491,50 @@
 
 .tableBody {
   background-color: #ffffff;
+}
+
+.mobileList {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .chartGrid {
+    gap: 0.5rem;
+  }
+
+  .surface {
+    padding-top: 0.5rem;
+  }
+
+  .mobileList {
+    display: block;
+  }
+
+  .table {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .chartGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .cards {
+    grid-template-columns: none;
+  }
+
+  .titleHeader {
+    padding-left: 1rem;
+  }
 }

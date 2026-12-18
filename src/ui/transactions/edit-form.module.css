@@ -1,13 +1,7 @@
 .container {
   border-radius: 0.375rem;
   background-color: #f9fafb;
-  padding: 1rem;
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding: 1.5rem;
-  }
+  padding: 1.5rem;
 }
 
 .field {
@@ -189,4 +183,10 @@
 
 .cancelButton:hover {
   background-color: #e5e7eb;
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 1rem;
+  }
 }

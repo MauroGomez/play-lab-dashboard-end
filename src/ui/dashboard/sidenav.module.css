@@ -3,39 +3,41 @@
   height: 100%;
   flex-direction: column;
   padding: 1rem 0.75rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
 
 .logoLink {
   margin-bottom: 0.5rem;
   display: flex;
-  height: 5rem;
   align-items: flex-end;
   justify-content: flex-start;
   border-radius: 0.375rem;
   background-color: rgb(47 111 235);
   padding: 1rem;
+  height: 10rem;
 }
 
 .logo {
-  width: 8rem;
   color: rgb(255 255 255);
+  width: 10rem;
 }
 
 .nav {
   display: flex;
   flex-grow: 1;
-  flex-direction: row;
   justify-content: space-between;
   gap: 0.5rem;
+  flex-direction: column;
 }
 
 .spacer {
-  display: none;
   height: auto;
   width: 100%;
   flex-grow: 1;
   border-radius: 0.375rem;
   background-color: rgb(249 250 251);
+  display: block;
 }
 
 .userBox {
@@ -45,19 +47,21 @@
   border-radius: 0.375rem;
   background-color: rgb(249 250 251);
   padding: 0.5rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 .userIcon {
-  display: none;
   width: 1.5rem;
   flex-shrink: 0;
   color: rgb(107 114 128);
+  display: block;
 }
 
 .userInfo {
-  display: none;
   min-width: 0;
   flex-grow: 1;
+  display: block;
 }
 
 .userName {
@@ -92,32 +96,38 @@
   width: 1.5rem;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .root {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 
   .logoLink {
-    height: 10rem;
+    height: 5rem;
   }
 
   .logo {
-    width: 10rem;
+    width: 8rem;
   }
 
   .nav {
-    flex-direction: column;
+    flex-direction: row;
   }
 
-  .spacer,
-  .userIcon,
+  .spacer {
+    display: none;
+  }
+
+  .userIcon {
+    display: none;
+  }
+
   .userInfo {
-    display: block;
+    display: none;
   }
 
   .userBox {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 }

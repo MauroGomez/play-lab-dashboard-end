@@ -13,15 +13,7 @@
   border-radius: 0.5rem;
   background-color: #f9fafb;
   padding: 0.5rem;
-}
-
-@media (min-width: 768px) {
-  .surface {
-    padding-top: 0px;
-  }
-  .mobileList {
-    display: none;
-  }
+  padding-top: 0px;
 }
 
 .mobileCard {
@@ -92,15 +84,9 @@
 }
 
 .table {
-  display: none;
   min-width: 100%;
   color: #111827;
-}
-
-@media (min-width: 768px) {
-  .table {
-    display: table;
-  }
+  display: table;
 }
 
 .tableHead {
@@ -112,17 +98,11 @@
 }
 
 .userHeader {
-  padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 1.25rem;
   padding-bottom: 1.25rem;
   font-weight: 500;
-}
-
-@media (min-width: 640px) {
-  .userHeader {
-    padding-left: 1.5rem;
-  }
+  padding-left: 1.5rem;
 }
 
 .header {
@@ -225,4 +205,28 @@
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
+}
+
+.mobileList {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .surface {
+    padding-top: 0.5rem;
+  }
+
+  .mobileList {
+    display: block;
+  }
+
+  .table {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .userHeader {
+    padding-left: 1rem;
+  }
 }

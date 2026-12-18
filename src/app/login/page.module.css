@@ -2,12 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-@media (min-width: 768px) {
-  .main {
-    height: 100vh;
-  }
+  height: 100vh;
 }
 
 .container {
@@ -27,37 +22,38 @@
 
 .container {
   padding: 1rem;
-}
-
-@media (min-width: 768px) {
-  .container {
-    margin-top: -8rem;
-  }
+  margin-top: -8rem;
 }
 
 .logoBanner {
   display: flex;
-  height: 5rem;
   width: 100%;
   align-items: flex-end;
   border-radius: 0.5rem;
   background-color: #0070f3;
   padding: 0.75rem;
-}
-
-@media (min-width: 768px) {
-  .logoBanner {
-    height: 9rem;
-  }
+  height: 9rem;
 }
 
 .logo {
-  width: 8rem;
   color: #ffffff;
+  width: 9rem;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
+  .main {
+    height: auto;
+  }
+
+  .container {
+    margin-top: 0;
+  }
+
+  .logoBanner {
+    height: 5rem;
+  }
+
   .logo {
-    width: 9rem;
+    width: 8rem;
   }
 }

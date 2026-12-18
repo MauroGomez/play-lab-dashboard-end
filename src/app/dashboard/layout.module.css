@@ -1,31 +1,33 @@
 .layout {
   display: flex;
   height: 100vh;
-  flex-direction: column;
+  flex-direction: row;
+  overflow: hidden;
 }
 
 .sidebar {
-  width: 100%;
   flex: none;
+  width: 256px;
 }
 
 .content {
   flex-grow: 1;
-  padding: 24px;
+  overflow-y: auto;
+  padding: 48px;
 }
 
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .layout {
-    flex-direction: row;
-    overflow: hidden;
+    flex-direction: column;
+    overflow: visible;
   }
 
   .sidebar {
-    width: 256px;
+    width: 100%;
   }
 
   .content {
-    overflow-y: auto;
-    padding: 48px;
+    overflow-y: visible;
+    padding: 24px;
   }
 }
